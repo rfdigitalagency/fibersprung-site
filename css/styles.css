@@ -1350,7 +1350,7 @@ figure:has(> figcaption.caption) img { display: block; }
   .hero__media { right: 0; container-type: size; overflow: visible; }
   .hero__media .hero__box { position: absolute; inset: 0; overflow: hidden; }
   .hero__media .hero__box img { position: absolute; top: 0; left: 0; max-width: none; width: auto; height: max(100cqh, 83.16cqw); }
-  .hero__media .hero__spill { display: block; position: absolute; top: 0; right: calc(100% - 2px); height: max(100cqh, 83.16cqw); aspect-ratio: 1100 / 1600; pointer-events: none; }
+  .hero__media .hero__spill { display: block; position: absolute; top: -1px; right: calc(100% - 2px); height: max(100cqh, 83.16cqw); aspect-ratio: 1100 / 1600; pointer-events: none; }
   .hero__media .hero__spill img { display: block; width: 100%; height: 100%; }
   .hero__in { z-index: 2; }
   .hero .display, .hero .lede { text-shadow: 0 2px 16px rgba(0, 0, 0, .7); }
