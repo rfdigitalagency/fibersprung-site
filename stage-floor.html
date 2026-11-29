@@ -38,8 +38,30 @@
   "email": "info@fibersprung.com",
   "description": "Maker of patented fiberglass sprung floors for dance and stage.",
   "contactPoint": [
-    { "@type": "ContactPoint", "contactType": "sales", "name": "Spencer Hering", "telephone": "+1-909-553-0729" },
-    { "@type": "ContactPoint", "contactType": "sales", "name": "Micah Reyes", "telephone": "+1-401-855-5520" }
+    {
+      "@type": "ContactPoint",
+      "contactType": "sales",
+      "name": "Spencer Hering",
+      "telephone": "+1-909-553-0729"
+    },
+    {
+      "@type": "ContactPoint",
+      "contactType": "sales",
+      "name": "Micah Reyes",
+      "telephone": "+1-401-855-5520"
+    }
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "1372 Main Street",
+    "addressLocality": "Coventry",
+    "addressRegion": "RI",
+    "addressCountry": "US"
+  },
+  "sameAs": [
+    "https://www.instagram.com/fibersprung",
+    "https://www.facebook.com/fibersprung",
+    "https://vimeo.com/fibersprung"
   ]
 }
 </script>
@@ -50,7 +72,7 @@
     {
       "@type": "Product",
       "name": "FiberSprung Stage",
-      "description": "A single layer, fully sprung stage floor. High load and cost effective.",
+      "description": "A single-layer, fully sprung stage floor. High-load and cost-effective.",
       "brand": {
         "@type": "Brand",
         "name": "FiberSprung"
@@ -62,8 +84,40 @@
           "@type": "PropertyValue",
           "name": "Product height",
           "value": "3.25 in."
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "System",
+          "value": "Single layer"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Average force reduction",
+          "value": "64%"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Average vertical deformation",
+          "value": "3.2 mm"
         }
-      ]
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "29",
+        "priceCurrency": "USD",
+        "url": "https://fibersprung.com/stage-floor.html#stage",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": "29",
+          "priceCurrency": "USD",
+          "unitText": "per sq ft, starting price, installation included",
+          "referenceQuantity": {
+            "@type": "QuantitativeValue",
+            "value": 1,
+            "unitCode": "FTK"
+          }
+        }
+      }
     },
     {
       "@type": "Product",
@@ -80,8 +134,40 @@
           "@type": "PropertyValue",
           "name": "Product height",
           "value": "4.5 in."
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "System",
+          "value": "Basket weave"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Average force reduction",
+          "value": "70%"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Average vertical deformation",
+          "value": "4.5 mm"
         }
-      ]
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "39",
+        "priceCurrency": "USD",
+        "url": "https://fibersprung.com/stage-floor.html#stage-pro",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": "39",
+          "priceCurrency": "USD",
+          "unitText": "per sq ft, starting price, installation included",
+          "referenceQuantity": {
+            "@type": "QuantitativeValue",
+            "value": 1,
+            "unitCode": "FTK"
+          }
+        }
+      }
     }
   ]
 }
@@ -116,7 +202,6 @@
 
 <main id="main">
 
-<!-- 01 Page head -->
 <section class="page-head on-dark" aria-labelledby="page-h">
   <div class="wrap grid">
     <h1 class="display page-head__title" id="page-h">Sprung floors<br>for the stage.</h1>
@@ -128,22 +213,20 @@
   </div>
 </section>
 
-<!-- 02 The two floors -->
 <section class="section on-white" aria-labelledby="floors-h">
   <div class="wrap">
     <h2 class="sr-only" id="floors-h">Stage and Stage Pro</h2>
-    <p class="duo__intro">Stage is a single layer floor: one layer of fiberglass tubes under the surface. Stage Pro is a basket weave, which spreads each jump over more pads for a more consistent feel. Both are fully sprung and built for high loads.</p>
+    <p class="duo__intro">Stage is a single-layer floor: one layer of fiberglass tubes under the surface. Stage Pro is a basket weave, which spreads each jump over more pads for a more consistent feel. Both are fully sprung and built for high loads.</p>
     <div class="duo">
       <section class="duo__sheet" id="stage" aria-labelledby="stage-h">
         <h3 class="sheet__name" id="stage-h">Stage</h3>
-        <p class="sheet__tag">High load, cost effective, fully sprung stage.</p>
+        <p class="sheet__tag">High-load, cost-effective, fully sprung stage.</p>
         <p class="sheet__what">An all-purpose stage for facilities that need a fully sprung stage for periodic dance performances, without the performance of Stage Pro. Clear your storage of your portable sprung floor, and have one floor for every purpose.</p>
         <dl class="readout">
           <div><dt>System</dt><dd>Single layer</dd></div>
           <div><dt>Product height</dt><dd>3.25 in.</dd></div>
           <div><dt>Average force reduction</dt><dd>64%</dd></div>
           <div><dt>Average vertical deformation</dt><dd>3.2 mm</dd></div>
-          <!-- OPEN: weight per sq ft (Micah) -->
         </dl>
         <div class="sheet__price">
           <p class="sheet__label">Starting at</p>
@@ -154,14 +237,13 @@
       </section>
       <section class="duo__sheet" id="stage-pro" aria-labelledby="stage-pro-h">
         <h3 class="sheet__name" id="stage-pro-h">Stage Pro</h3>
-        <p class="sheet__tag">High load, fully sprung specialty stage for dance.</p>
+        <p class="sheet__tag">High-load, fully sprung specialty stage for dance.</p>
         <p class="sheet__what">A specialty floor designed for dance-specific stages.</p>
         <dl class="readout">
           <div><dt>System</dt><dd>Basket weave</dd></div>
           <div><dt>Product height</dt><dd>4.5 in.</dd></div>
           <div><dt>Average force reduction</dt><dd>70%</dd></div>
           <div><dt>Average vertical deformation</dt><dd>4.5 mm</dd></div>
-          <!-- OPEN: weight per sq ft (Micah) -->
         </dl>
         <div class="sheet__price">
           <p class="sheet__label">Starting at</p>
@@ -171,12 +253,10 @@
         <a class="btn btn--primary" href="contact.html?floor=stage-pro#quote">Get a Stage Pro quote</a>
       </section>
     </div>
-    <p class="duo__note">Force reduction and deformation tested by ASET Services.</p>
-    <!-- OPEN: stage floor photos (Micah) -->
+    <p class="duo__note">Force reduction and deformation tested by <a href="https://asetservices.com/" rel="noopener">ASET Services</a>.</p>
   </div>
 </section>
 
-<!-- 03 Independently tested. Lede is Ryan's Round 1 wording (section 9); ASET is named in the report credit below. -->
 <section class="section test on-dark" id="load-test" aria-labelledby="test-h">
   <div class="wrap grid">
     <div class="test__lead">
@@ -220,7 +300,6 @@
   </div>
 </section>
 
-<!-- 04 Contact -->
 <section class="section section--clip contact on-white" aria-labelledby="contact-h">
   <div class="wrap grid">
     <p class="pointer">Looking for a studio floor? <a href="products.html">See Pro, Light, Kit and Go</a></p>
@@ -249,12 +328,11 @@
         </g>
         <g class="gridmark__dim"><line x1="300" y1="125" x2="600" y2="125"/><line x1="300" y1="113" x2="300" y2="137"/><line x1="600" y1="113" x2="600" y2="137"/></g>
       </svg>
-      <span class="gridmark__label">24 in.</span>
+      <span class="gridmark__label"></span>
     </div>
   </div>
 </section>
 
-<!-- Shown until live chat is connected. js/site.js removes it once the chat ID is set. -->
 <div class="talk" data-talk>
   <button class="talk__btn" type="button" aria-expanded="false" aria-controls="talk-panel">Talk to us</button>
   <div class="talk__panel on-dark" id="talk-panel" role="dialog" aria-labelledby="talk-h" tabindex="-1" hidden>

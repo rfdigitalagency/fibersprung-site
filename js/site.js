@@ -137,7 +137,7 @@
   }
 })();
 
-/* Motion (Nov 29): scroll reveals and count-up numbers. Runs only when the visitor allows motion.
+/* Motion: scroll reveals and count-up numbers. Runs only when the visitor allows motion.
    Elements on screen at load are left alone, so nothing flashes and LCP is untouched. */
 (function () {
   if (!("IntersectionObserver" in window)) { return; }
@@ -195,7 +195,7 @@
   main.querySelectorAll("[data-reveal]").forEach(function (el) { io.observe(el); });
 })();
 
-/* X-ray floor (Nov 29): a lens that follows the mouse, or a split line to drag on touch screens.
+/* X-ray floor: a lens that follows the mouse, or a split line to drag on touch screens.
    The lens eases toward the pointer; the range input drives it from the keyboard. */
 (function () {
   var fig = document.querySelector(".xray");
@@ -245,7 +245,7 @@
     seen.observe(stage);
   }
 })();
-/* Nov 29: Choose your floor. On desktop the large photo shows the row you point at or tab to; while the
+/* Choose your floor. On desktop the large photo shows the row you point at or tab to; while the
    pointer is elsewhere, it follows the row passing the middle of the screen as you scroll. */
 (function () {
   var view = document.querySelector(".range__view");
@@ -280,7 +280,7 @@
     rows.forEach(function (r) { io.observe(r); });
   }
 })();
-/* Nov 29: Products photo galleries. Thumbnails swap the large photo; the hidden photos stay out of the
+/* Products photo galleries. Thumbnails swap the large photo; the hidden photos stay out of the
    accessibility tree. */
 (function () {
   [].forEach.call(document.querySelectorAll("[data-gallery]"), function (g) {
@@ -296,7 +296,7 @@
     });
   });
 })();
-/* Nov 29: a 1 / 3 counter on each gallery's large image, kept in step with the thumbnails. */
+/* a 1 / 3 counter on each gallery's large image, kept in step with the thumbnails. */
 (function () {
   [].forEach.call(document.querySelectorAll("[data-gallery]"), function (g) {
     var thumbs = g.querySelectorAll(".gal__thumb"), stage = g.querySelector(".gal__stage");

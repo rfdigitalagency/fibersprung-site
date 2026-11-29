@@ -37,7 +37,7 @@
 
   function watch() {
     if (watcher) { watcher.disconnect(); }
-    /* A thin line across the viewport: just below the middle on wide screens (Nov 29), lower on phones
+    /* A thin line across the viewport: just below the middle on wide screens, lower on phones
        where the pinned figure owns the top. The step crossing the line is showing. */
     var margin = wide.matches ? "-58% 0px -42% 0px" : "-70% 0px -30% 0px";
     watcher = new IntersectionObserver(function (entries) {

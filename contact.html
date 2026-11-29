@@ -38,8 +38,30 @@
   "email": "info@fibersprung.com",
   "description": "Maker of patented fiberglass sprung floors for dance and stage.",
   "contactPoint": [
-    { "@type": "ContactPoint", "contactType": "sales", "name": "Spencer Hering", "telephone": "+1-909-553-0729" },
-    { "@type": "ContactPoint", "contactType": "sales", "name": "Micah Reyes", "telephone": "+1-401-855-5520" }
+    {
+      "@type": "ContactPoint",
+      "contactType": "sales",
+      "name": "Spencer Hering",
+      "telephone": "+1-909-553-0729"
+    },
+    {
+      "@type": "ContactPoint",
+      "contactType": "sales",
+      "name": "Micah Reyes",
+      "telephone": "+1-401-855-5520"
+    }
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "1372 Main Street",
+    "addressLocality": "Coventry",
+    "addressRegion": "RI",
+    "addressCountry": "US"
+  },
+  "sameAs": [
+    "https://www.instagram.com/fibersprung",
+    "https://www.facebook.com/fibersprung",
+    "https://vimeo.com/fibersprung"
   ]
 }
 </script>
@@ -87,7 +109,6 @@
 
 <main id="main">
 
-<!-- 01 Page head -->
 <section class="page-head on-dark" aria-labelledby="page-h">
   <div class="wrap grid">
     <h1 class="display page-head__title" id="page-h">Get a quote.</h1>
@@ -95,12 +116,8 @@
   </div>
 </section>
 
-<!-- 02 Quote form and direct lines -->
 <section class="section on-white" aria-labelledby="quote-h">
   <div class="wrap grid">
-    <!-- The form posts to Web3Forms, which emails info@fibersprung.com. The address and the access key
-         are set here and nowhere else. The access key is public by design. With script, js/quote.js
-         checks the answers and sends by fetch; without script the form posts on its own. -->
     <form class="quote" id="quote" action="https://api.web3forms.com/submit" method="post" aria-labelledby="quote-h">
       <input type="hidden" name="access_key" value="275b1b48-a063-4b2d-b54f-38cb7f066de9">
       <input type="hidden" name="subject" value="Quote request">
@@ -109,12 +126,12 @@
       <div class="quote__grid">
         <div class="field">
           <label for="name">Your name <span class="field__req" aria-hidden="true">*</span></label>
-          <input id="name" name="name" type="text" autocomplete="name" required aria-required="true" data-label="Your name">
+          <input id="name" name="name" type="text" autocomplete="name" required data-label="Your name">
           <span class="field__error" id="name-error" hidden></span>
         </div>
         <div class="field">
           <label for="email">Email <span class="field__req" aria-hidden="true">*</span></label>
-          <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-required="true" data-label="Email">
+          <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required data-label="Email">
           <span class="field__error" id="email-error" hidden></span>
         </div>
         <div class="field">
@@ -155,7 +172,7 @@
           <span class="field__error" id="message-error" hidden></span>
         </div>
       </div>
-      <p class="quote__hp" aria-hidden="true"><label>Leave this box empty <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></p>
+      <p class="quote__hp" aria-hidden="true"><label>Leave this box empty <input type="checkbox" name="botcheck" tabindex="-1"></label></p>
       <button class="btn btn--primary" type="submit">Send my quote request</button>
       <p class="quote__status" id="quote-status" role="status" aria-live="polite"></p>
     </form>
@@ -175,7 +192,6 @@
   </div>
 </section>
 
-<!-- 03 Financing -->
 <section class="fin on-canvas" aria-label="Financing">
   <div class="wrap fin__in">
     <a class="fin__logo" href="https://fullcirclellc.us/fibersprung" rel="noopener"><picture><source type="image/webp" srcset="img/partners/full-circle-finance.webp"><img src="img/partners/full-circle-finance.png" alt="Full Circle Finance" width="220" height="120" loading="lazy" decoding="async"></picture></a>
@@ -183,7 +199,6 @@
   </div>
 </section>
 
-<!-- Shown until live chat is connected. js/site.js removes it once the chat ID is set. -->
 <div class="talk" data-talk>
   <button class="talk__btn" type="button" aria-expanded="false" aria-controls="talk-panel">Talk to us</button>
   <div class="talk__panel on-dark" id="talk-panel" role="dialog" aria-labelledby="talk-h" tabindex="-1" hidden>

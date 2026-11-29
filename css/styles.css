@@ -329,7 +329,7 @@ strong { font-weight: 600; }
 .plate__outline path { fill: none; stroke: var(--orange); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 .plate__edge { fill: none; stroke: var(--orange); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 /* "Choose your surface": the marley render is clipped to its own sheet and laid on the plywood render */
-[data-surface="choice"] .plate__marley { clip-path: polygon(47.858% 6.640%, 85.520% 64.356%, 32.472% 97.703%, 0.739% 31.686%); /* measured from the render, Nov 29 */ }
+[data-surface="choice"] .plate__marley { clip-path: polygon(47.858% 6.640%, 85.520% 64.356%, 32.472% 97.703%, 0.739% 31.686%); /* measured from the render */ }
 
 /* Callouts. Orange is drawn over canvas only, never across wood or marley.
    Positions are percentages of the shared 2874 x 2406 render box. */
@@ -360,7 +360,7 @@ strong { font-weight: 600; }
 /* Where each callout sits, in percent of the render box.
    a = the part. l = where the label's rule starts (its right end on right-aligned labels).
    s = the rule's height. e = where the leader ends, when there is no box. mw = label max width.
-   trim = exact distance from the box center to its rounded border along the leader (Nov 29, measured);
+   trim = exact distance from the box center to its rounded border along the leader;
    join = 1px into the 1.5px border so the leader always touches. e points sit on the measured sheet edges. */
 .co-fitting { --ax: 22.7; --ay: 22.0; --bs: 3.4; --lx: 18; --sy: 9; --trim: 1.852; --join: 1px; }
 .co-tube { --ax: 21.0; --ay: 57.7; --bs: 2.4; --lx: 2; --sy: 84; --mw: 18; --trim: 1.471; --join: 1px; }
@@ -1036,7 +1036,7 @@ strong { font-weight: 600; }
   .on-dark { --bg: var(--white); --fg: var(--black); --fg-2: var(--gray-1); --hair: var(--gray-3); }
 }
 
-/* ---------- Round 1: Choose your floor, simplified to selection and price ---------- */
+/* ---------- Choose your floor, simplified to selection and price ---------- */
 .range__group + .range__group { margin-top: var(--s-7); }
 .range__label { margin-bottom: var(--s-3); font: 600 var(--fs-label) / 1.3 var(--font-body); color: var(--fg-2); }
 .range--simple .floor { display: grid; grid-template-columns: 1fr auto; gap: var(--s-3) var(--s-5); align-items: end; }
@@ -1049,15 +1049,15 @@ strong { font-weight: 600; }
   .range--simple .floor__id { grid-column: auto; }
 }
 
-/* Round 1: paragraph spacing where a second paragraph was added */
+/* paragraph spacing where a second paragraph was added */
 .thesis__text p + p, .compare__text p + p { margin-top: var(--s-4); }
 
-/* Round 1: Stage Floor */
+/* Stage Floor */
 .duo__intro { max-width: 44em; margin-bottom: var(--s-7); font-size: 1.125rem; }
 .sheet__tag { margin-top: var(--s-2); font-weight: 600; }
 .duo__note { margin-top: var(--s-6); font-size: var(--fs-label); color: var(--fg-2); }
 
-/* Round 1: Technology. The bend test drawing, the five-frame Bronx strip */
+/* Technology. The bend test drawing, the five-frame Bronx strip */
 .bendart { grid-column: 1 / -1; }
 .bendart svg { display: block; width: 100%; height: auto; overflow: visible; }
 .bendart .ba-base { stroke: var(--gray-1); stroke-width: 2; stroke-dasharray: 8 8; }
@@ -1082,7 +1082,7 @@ strong { font-weight: 600; }
 @media (min-width: 1024px) { .strip5 { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 .payoff__text p + p { margin-top: var(--s-4); }
 
-/* Round 1: About. Built in Rhode Island map */
+/* About. Built in Rhode Island map */
 .shop__text, .shop__map { grid-column: 1 / -1; }
 .shop__text .rule-head { margin-bottom: var(--s-5); }
 .shop__text p + p, .shop__addr + p { margin-top: var(--s-5); }
@@ -1097,12 +1097,12 @@ strong { font-weight: 600; }
   .shop__map { grid-column: 8 / -1; margin-top: 0; }
 }
 
-/* Round 1: Contact */
+/* Contact */
 .lines__note, .lines__social { margin-top: var(--s-5); font-size: var(--fs-label); }
 .fin__in { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4) var(--s-6); }
 .fin__logo img { display: block; width: 180px; height: auto; }
 
-/* ---------- Products, Round 1: floors first (black), surfaces second (gray) ---------- */
+/* ---------- Products, floors first (black), surfaces second (gray) ---------- */
 .stepmark { display: flex; align-items: center; gap: var(--s-3); margin-bottom: var(--s-4); font-size: var(--fs-label); font-weight: 600; color: var(--fg-2); }
 .stepmark .num { width: 1.75rem; height: 1.75rem; font-size: 0.875rem; }
 .compare-all__intro { max-width: 40rem; margin-top: calc(var(--s-5) * -1); }
@@ -1138,7 +1138,7 @@ strong { font-weight: 600; }
   .jump--split .jump__label + a { margin-left: 0; }
 }
 
-/* Bend test, Round 1 v2: render plus Micah's curves as an overlay */
+/* Bend test: render plus the measured curves as an overlay */
 .bendviz { position: relative; }
 .bendviz img { display: block; width: 100%; height: auto; }
 .bendart .bendviz__inset { display: block; width: 100%; height: auto; margin-top: var(--s-4); overflow: visible; }
@@ -1154,7 +1154,7 @@ strong { font-weight: 600; }
   .bendart .bendviz__inset { position: absolute; top: 5%; right: 3%; width: 42%; margin-top: 0; }
 }
 
-/* Late Round 1: more current-site photos */
+/* more current-site photos */
 .sheet__photos--two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; }
 @media (min-width: 900px) { .sheet__photos--two { grid-column: 1 / span 7; } }
 .marley__samples, .crew { grid-column: 1 / -1; display: grid; gap: var(--s-4); margin-top: var(--s-7); }
@@ -1162,7 +1162,7 @@ strong { font-weight: 600; }
 @media (min-width: 768px) { .marley__samples, .crew { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; } }
 .marley__samples img, .crew img { width: 100%; height: auto; }
 
-/* Photo captions show on hover only (Micah, Round 1: drop the photo descriptions). Numbered sequence labels, drawing notes and layer text are not .caption and stay visible. On touch screens the caption is kept for screen readers only. */
+/* Photo captions show on hover only. Numbered sequence labels, drawing notes and layer text are not .caption and stay visible. On touch screens the caption is kept for screen readers only. */
 figure:has(> figcaption.caption) { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; }
 figure:has(> figcaption.caption) > * { grid-area: 1 / 1; }
 figure > figcaption.caption { align-self: end; z-index: 1; margin: 0; padding: var(--s-6) var(--s-4) var(--s-3); background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, .78)); color: var(--white); font-weight: 500; opacity: 0; transition: opacity .2s ease; pointer-events: none; }
@@ -1173,7 +1173,7 @@ figure:has(> figcaption.caption) img { display: block; }
   figure > figcaption.caption { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 1; }
 }
 
-/* Products page, Nov 25: jump links as buttons, floor cards at the top, Go render as the lead figure */
+/* Products page jump links as buttons, floor cards at the top, Go render as the lead figure */
 .jump--split { gap: var(--s-2); padding-top: var(--s-4); }
 .jump--split a { padding: 0 var(--s-4); border: 1px solid var(--hair); border-radius: var(--radius); transition: background-color .15s, border-color .15s, color .15s; }
 .jump--split a:hover, .jump--split a:focus-visible { background: var(--green); border-color: var(--green); color: var(--black); text-decoration: none; }
@@ -1198,7 +1198,7 @@ figure:has(> figcaption.caption) img { display: block; }
 .crew--pair + .crew { margin-top: 2px; }
 @media (max-width: 767px) { .crew--pair + .crew { margin-top: var(--s-4); } }
 
-/* About, "On the job" (Nov 25): one composed grid. The crew selfie is the lead, tall on the left; four smaller photos fill a 2 by 2 block beside it. */
+/* About, "On the job": one composed grid. The crew selfie is the lead, tall on the left; four smaller photos fill a 2 by 2 block beside it. */
 .crew-wrap { margin-top: var(--s-8); }
 .crew-wrap__head { margin-bottom: var(--s-5); font: 700 var(--fs-floor) / 1 var(--font-head); text-transform: uppercase; }
 .crew-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 44vw; gap: 2px; }
@@ -1212,7 +1212,7 @@ figure:has(> figcaption.caption) img { display: block; }
 .crew-grid img { width: 100%; height: 100%; object-fit: cover; }
 .crew-grid > figure:first-child img { object-position: 50% 30%; }
 
-/* About, Built in Rhode Island v2 (Nov 25): US map drawn as the grid, green lines out of Coventry */
+/* About, Built in Rhode Island v2: US map drawn as the grid, green lines out of Coventry */
 .shop__text, .shipmap { grid-column: 1 / -1; }
 .shop__lede { margin-bottom: var(--s-4); }
 .shipmap { margin-top: var(--s-7); }
@@ -1259,7 +1259,7 @@ figure:has(> figcaption.caption) img { display: block; }
   .shipmap { grid-column: 5 / -1; margin-top: 0; }
 }
 
-/* Social links with platform icons (Nov 25) */
+/* Social links with platform icons */
 .soc__ico { width: 18px; height: 18px; flex: none; fill: currentColor; }
 .site-footer__social a, .lines__social a { display: inline-flex; align-items: center; gap: var(--s-2); }
 .site-footer__social a:hover .soc__ico, .lines__social a:hover .soc__ico { fill: var(--green); }
@@ -1269,7 +1269,7 @@ figure:has(> figcaption.caption) img { display: block; }
 .lines__social-label { flex-basis: 100%; }
 .lines__social a { min-height: 40px; }
 
-/* About, team cards (Nov 25): portraits in a black-to-green duotone (grayscale photo under a green multiply layer); hover or focus shows the plain photo. */
+/* About, team cards: portraits in a black-to-green duotone (grayscale photo under a green multiply layer); hover or focus shows the plain photo. */
 .tcards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) var(--s-3); margin: 0; padding: 0; list-style: none; }
 @media (min-width: 600px) { .tcards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 1024px) { .tcards { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s-4); } }
@@ -1284,7 +1284,7 @@ figure:has(> figcaption.caption) img { display: block; }
 @media (prefers-reduced-motion: reduce) { .tcard__media img, .tcard__media picture::after { transition: none; } .tcard:hover .tcard__media img { transform: none; } }
 @media (max-width: 599px) { .tcard__name { padding: var(--s-2) var(--s-3); } }
 
-/* Home, Trusted by (Nov 25): one compact band. Logos run in a slow loop (second copy is aria-hidden); hover pauses; reduced motion shows a static wrapped row. */
+/* Home, Trusted by: one compact band. Logos run in a slow loop (second copy is aria-hidden); hover pauses; reduced motion shows a static wrapped row. */
 .who { padding-block: var(--s-5); }
 .who__in { display: flex; flex-direction: column; gap: var(--s-3); }
 .who__label { flex: none; font: 600 1.25rem / 1 var(--font-head); text-transform: uppercase; }
@@ -1306,7 +1306,7 @@ figure:has(> figcaption.caption) img { display: block; }
   .logorun__list[aria-hidden] { display: none; }
 }
 
-/* Home "From the grid up." photo field (Nov 29) */
+/* Home "From the grid up." photo field */
 .field__head { row-gap: var(--s-5); margin-bottom: var(--s-7); }
 .field__head .rule-head, .field__lede { grid-column: 1 / -1; }
 .field__lede { max-width: var(--measure); color: var(--gray-3); }
@@ -1327,7 +1327,7 @@ figure:has(> figcaption.caption) img { display: block; }
   .field__item--b, .field__item--c { grid-column: 8 / -1; aspect-ratio: 4 / 3; }
 }
 
-/* Motion (Nov 29): scroll reveals and count-up numbers, set up by js/site.js only when motion is allowed.
+/* Motion: scroll reveals and count-up numbers, set up by js/site.js only when motion is allowed.
    Nothing is hidden without JS, and anything already on screen at load is never hidden. */
 .motion [data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity .9s ease, transform .9s cubic-bezier(.2, .7, .2, 1); transition-delay: var(--d, 0s); }
 .motion [data-reveal].is-in { opacity: 1; transform: none; }
@@ -1340,7 +1340,7 @@ figure:has(> figcaption.caption) img { display: block; }
 }
 @keyframes hero-settle { from { transform: scale(1.07); } to { transform: none; } }
 
-/* Home hero v5 (Nov 29): the photo breaks its own frame. Box and spill are cut from one black-and-white
+/* Home hero v5: the photo breaks its own frame. Box and spill are cut from one black-and-white
    pass of IMG_7701 at the same scale: the box starts at x 1100 of the original, the spill is x 0 to 1100,
    cut along the plywood edge and fading out to the left. Both are sized from the box (container units),
    so the seam lines up at every width. The spill is static: it is in place from the first paint. */
@@ -1365,7 +1365,7 @@ figure:has(> figcaption.caption) img { display: block; }
     background: radial-gradient(closest-side, rgba(0,0,0,.6), rgba(0,0,0,.35) 60%, transparent); pointer-events: none; }
 }
 
-/* X-ray floor (Nov 29): Home, "One room". Finished marley on top; the grid photo from the same spot shows
+/* X-ray floor: Home, "One room". Finished marley on top; the grid photo from the same spot shows
    through a lens on mouse devices, or left of a drag line on touch. --x, --y set by js/site.js. */
 .xray-wrap { margin-bottom: var(--s-7); }
 .xray { margin: 0; --r: clamp(84px, 12vw, 160px); }
@@ -1397,7 +1397,7 @@ figure:has(> figcaption.caption) img { display: block; }
 .xray.is-live:not(.is-split) .xray__hint--lens, .xray.is-live.is-split .xray__hint--drag { display: inline; }
 .xray:has(.xray__range:focus-visible) .xray__stage { outline: 3px solid var(--green); outline-offset: 3px; }
 
-/* Nov 29: quote form marks the two required fields; social handle; icons larger, green on the black footer */
+/* quote form marks the two required fields; social handle; icons larger, green on the black footer */
 .field__req { color: var(--fg); margin-left: 2px; }
 .quote__req { margin-top: calc(var(--s-3) * -1); margin-bottom: var(--s-5); font-size: var(--fs-label); color: var(--fg-2); }
 .soc__handle { margin-bottom: var(--s-3); font-weight: 500; }
@@ -1406,7 +1406,7 @@ figure:has(> figcaption.caption) img { display: block; }
 .site-footer__social a:hover .soc__ico { fill: var(--white); }
 .lines__social-label strong { font-weight: 600; }
 
-/* About origin (Nov 29): founders photo with the early workshop beneath it */
+/* About origin: founders photo with the early workshop beneath it */
 .origin__media { grid-column: 1 / -1; margin-bottom: var(--s-6); }
 .origin__media .origin__photo { margin: 0; }
 .origin__media img { display: block; width: 100%; height: auto; }
@@ -1417,7 +1417,7 @@ figure:has(> figcaption.caption) img { display: block; }
   .origin__media { grid-column: 1 / span 6; margin-bottom: 0; }
 }
 
-/* Home comparison (Nov 29): a black band between the white thesis and the grey layer story, a full column of
+/* Home comparison: a black band between the white thesis and the grey layer story, a full column of
    space between the text and the table, and rows sized to their content instead of stretched to the text. */
 .compare .compare__table { align-self: start; }
 .compare.on-dark .compare__table tbody .is-fs { background: #121a08; color: var(--green); border-top-color: #2b3d12; }
@@ -1428,8 +1428,8 @@ figure:has(> figcaption.caption) img { display: block; }
   .compare__table th, .compare__table td { padding-block: var(--s-5); }
 }
 
-/* Home technology band v2 (Nov 29): the grid photo is the background of the whole section, darkened, with the
-   heading over it and the materials on frosted cards (green top edge). Replaces the green band (Ryan: too bright). */
+/* Home technology band v2: the grid photo is the background of the whole section, darkened, with the
+   heading over it and the materials on frosted cards (green top edge). */
 .tech.on-dark { position: relative; padding-top: 0; isolation: isolate; }
 .tech .tech__photo { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
 .tech .tech__photo picture, .tech .tech__photo img { width: 100%; height: 100%; }
@@ -1450,7 +1450,7 @@ figure:has(> figcaption.caption) img { display: block; }
   .tech .materials > div:last-child { grid-column: 1 / -1; }
 }
 
-/* Home origin (Nov 29): founders photo with the early workshop layered over its lower right corner */
+/* Home origin: founders photo with the early workshop layered over its lower right corner */
 .origin__stack { position: relative; margin-bottom: calc(var(--s-6) + 12%); }
 .origin__stack > picture img { display: block; width: 86%; height: auto; }
 .origin__inset { position: absolute; right: 0; bottom: -12%; width: 52%; box-shadow: 0 18px 40px rgba(0, 0, 0, .28); outline: 6px solid var(--white); }
@@ -1458,8 +1458,8 @@ figure:has(> figcaption.caption) img { display: block; }
 @media (min-width: 768px) {
   .origin__stack { margin-bottom: 0; align-self: center; }
 }
-/* Home layer story step 1 (Nov 29): Micah's Bronx Music Hall layout as a CAD sheet. The linework is his
-   PDF, traced in orange and drawn in on scroll; measurements and the bill of materials are his, set as text. */
+/* Home layer story step 1: the Bronx Music Hall layout as a CAD sheet. The linework comes from the
+   layout PDF, traced in orange and drawn in on scroll; measurements and the bill of materials are set as text. */
 .plate__cad .cad-fine { fill: none; stroke: var(--orange); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .plate__cad .cad-heavy { fill: none; stroke: var(--orange); stroke-width: 1.75; vector-effect: non-scaling-stroke; }
 .plate__cad .cad-fill { fill: var(--orange); stroke: none; }
@@ -1479,7 +1479,7 @@ figure:has(> figcaption.caption) img { display: block; }
 .layers-pin .cad__labels, .layers-pin .cad__bom, .layers-pin .cad__title { opacity: 0; transition: opacity .6s ease .9s; }
 .layers-pin .layers.is-started .cad__labels, .layers-pin .layers.is-started .cad__bom, .layers-pin .layers.is-started .cad__title { opacity: 1; }
 
-/* Layer story timing (Nov 29): shorter runway per step (about a third less scrolling) and the surface shows as soon
+/* Layer story timing: shorter runway per step (about a third less scrolling) and the surface shows as soon
    as "Performance surface" arrives. The switch line sits a little below the middle (layers.js). */
 .layers-pin .step__body, .layers-pin .beat__text { min-height: 44svh; }
 .layers-pin .step--surface .step__body { min-height: 0; }
@@ -1489,7 +1489,7 @@ figure:has(> figcaption.caption) img { display: block; }
   .layers-pin .step--surface .step__body { min-height: 0; }
   .layers-pin .layers__end { margin-top: var(--s-6); }
 }
-/* Nov 29: Choose your floor gets its photos. Phones and tablets: a square thumbnail leads each row.
+/* Choose your floor gets its photos. Phones and tablets: a square thumbnail leads each row.
    Desktop: one large photo beside the list shows the floor you point at, tab to or scroll past. */
 .range--simple .floor { grid-template-columns: 72px minmax(0, 1fr); column-gap: var(--s-4); row-gap: var(--s-2); }
 .range--simple .floor__thumb { grid-row: 1 / span 3; align-self: start; display: block; width: 72px; height: 72px; background: var(--gray-1); }
@@ -1533,7 +1533,7 @@ figure:has(> figcaption.caption) img { display: block; }
   .range__shot, .range__shot img, .range--simple .floor__id, .range--simple .floor::before { transition: none; }
   .range__shot img { transform: none; }
 }
-/* Nov 29: Products floor sheets as spec cards. Key numbers up top, one gallery where the plan drawing
+/* Products floor sheets as spec cards. Key numbers up top, one gallery where the plan drawing
    (or the Go panel render) is its own frame after the photos, specs in a compact two-column grid, price beside the quote button. */
 .sheet--v2 { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "media" "data"; row-gap: var(--s-6); }
 .sheet--v2 + .sheet--v2 { margin-top: var(--s-9); }
@@ -1605,7 +1605,7 @@ figure:has(> figcaption.caption) img { display: block; }
   .gal__shot--plan figcaption { font-size: 0.75rem; }
   .gal__shot--render { padding: var(--s-4); }
 }
-/* Nov 29: gallery thumbnails read as buttons. A hairline frame on every thumbnail, lighter dimming, a small
+/* gallery thumbnails read as buttons. A hairline frame on every thumbnail, lighter dimming, a small
    lift on hover, a green frame on the one showing, bolder labels on the drawing thumbnails, and a 1 / 3
    counter on the large image (added by the gallery script). */
 .gal__thumbs { gap: var(--s-3); margin-top: var(--s-3); }
@@ -1616,7 +1616,7 @@ figure:has(> figcaption.caption) img { display: block; }
 .gal__thumb--plan > span, .gal__thumb--render > span { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
 .gal__count { position: absolute; z-index: 1; left: var(--s-3); top: var(--s-3); padding: 4px 10px; background: rgba(0, 0, 0, .72); color: var(--white); font: 600 0.75rem / 1.2 var(--font-body); letter-spacing: 0.04em; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .gal__thumb { transition: none; } .gal__thumb:hover { transform: none; } }
-/* Nov 29: Products page-head jump buttons stand out. Floors are the main choice: green outline on a dark green
+/* Products page-head jump buttons stand out. Floors are the main choice: green outline on a dark green
    tint. Surfaces are second: a brighter white outline. Each carries a small down chevron (these jump down the
    page) that nudges down on hover. Group labels in small caps. */
 .jump--split a { gap: 10px; min-height: 46px; padding: 0 var(--s-4) 0 calc(var(--s-4) + 2px); font-weight: 600; border-width: 1.5px; }
@@ -1628,7 +1628,7 @@ figure:has(> figcaption.caption) img { display: block; }
 .jump--split .jump__label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gray-3); }
 @media (prefers-reduced-motion: reduce) { .jump--split a::after { transition: none; } }
 @media (max-width: 479px) { .jump--split a { gap: 8px; padding: 0 12px 0 14px; } }
-/* Nov 29: Products floor sheets as separate cards in one set. Each floor sits on a light grey card with a green
+/* Products floor sheets as separate cards in one set. Each floor sits on a light grey card with a green
    top edge and a "01 / 04" marker; white space between cards. Phones and tablets: cards run edge to edge. */
 .sheets { counter-reset: floor; }
 .sheets .sheet--v2 { position: relative; counter-increment: floor; margin-inline: calc(-1 * var(--margin)); padding: var(--s-6) var(--margin) var(--s-7); background: var(--canvas); border-top: 4px solid var(--green); }
@@ -1639,7 +1639,7 @@ figure:has(> figcaption.caption) img { display: block; }
   .sheets .sheet--v2 + .sheet--v2 { margin-top: var(--s-7); }
   .sheets .sheet--v2::before { top: var(--s-5); right: var(--s-6); }
 }
-/* Nov 29: Home, Moveable, repairable, resellable. The asset line as a lede beside the heading, the three words
+/* Home, Moveable, repairable, resellable. The asset line as a lede beside the heading, the three words
    as three white cards (green top edge, green step number), the two Bronx photos side by side at one height,
    and "We are your flooring partner for life." as the closing line with the link. */
 .payoff--v2 .payoff__head { row-gap: var(--s-5); margin-bottom: var(--s-7); }
@@ -1673,3 +1673,5 @@ figure:has(> figcaption.caption) img { display: block; }
   .pillar p { grid-column: 1 / -1; margin-top: var(--s-3); }
   .pillars { gap: var(--s-3); }
 }
+/* The decorative grid mark's label is drawn here, so it is not page text. */
+.gridmark__label::before { content: "24 in."; }
