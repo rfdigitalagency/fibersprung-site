@@ -326,105 +326,120 @@
   </div>
 </section>
 
-<!-- 03 to 06 One sheet per floor -->
+<!-- 03 to 06 One sheet per floor. Nov 29: tightened into spec cards: key numbers up top, one photo gallery with the plan drawing on it, specs in a compact grid, price and quote side by side. -->
 <div class="section on-white">
   <div class="wrap">
 
-  <section class="sheet grid" id="pro" aria-labelledby="pro-h">
+  <section class="sheet sheet--v2" id="pro" aria-labelledby="pro-h">
     <div class="sheet__head">
       <h2 class="sheet__name" id="pro-h">Pro</h2>
       <p class="sheet__line">The best and most consistent for dancers.</p>
       <p class="sheet__what">A basket weave sprung floor with fiberglass tubes on a 16 in. span. Pro has the tightest grid and the most contact pads under the plywood, so it has the least reverberation: a dancer feels less movement from the people dancing nearby. Each impact is spread over more pads, for the most consistent spring.</p>
       <p class="sheet__what">We built Pro and Light floors side by side and tested them with professional dancers. 80% preferred Pro, and all of them could feel a subtle difference.</p>
+        <dl class="stats">
+          <div><dt>Average force reduction</dt><dd>70<span>%</span></dd></div>
+          <div><dt>Span</dt><dd>16<span> in.</span></dd></div>
+          <div><dt>Height</dt><dd>4.25<span> in.</span></dd></div>
+        </dl>
     </div>
-    <figure class="sheet__fig">
-      <div class="plan" style="--span:16">
-          <svg viewBox="0 0 48 48" role="img" aria-label="Plan drawing of a 4 foot square of Pro floor. Tubes run every 16 inches in both directions, making three cells by three.">
-            <g class="plan__tube"><line x1="0" y1="-2" x2="0" y2="50"/><line x1="-2" y1="0" x2="50" y2="0"/><line x1="16" y1="-2" x2="16" y2="50"/><line x1="-2" y1="16" x2="50" y2="16"/><line x1="32" y1="-2" x2="32" y2="50"/><line x1="-2" y1="32" x2="50" y2="32"/><line x1="48" y1="-2" x2="48" y2="50"/><line x1="-2" y1="48" x2="50" y2="48"/></g>
-            <g class="plan__node"><rect x="-0.9" y="-0.9" width="1.8" height="1.8" rx="0.4"/><rect x="-0.9" y="15.1" width="1.8" height="1.8" rx="0.4"/><rect x="-0.9" y="31.1" width="1.8" height="1.8" rx="0.4"/><rect x="-0.9" y="47.1" width="1.8" height="1.8" rx="0.4"/><rect x="15.1" y="-0.9" width="1.8" height="1.8" rx="0.4"/><rect x="15.1" y="15.1" width="1.8" height="1.8" rx="0.4"/><rect x="15.1" y="31.1" width="1.8" height="1.8" rx="0.4"/><rect x="15.1" y="47.1" width="1.8" height="1.8" rx="0.4"/><rect x="31.1" y="-0.9" width="1.8" height="1.8" rx="0.4"/><rect x="31.1" y="15.1" width="1.8" height="1.8" rx="0.4"/><rect x="31.1" y="31.1" width="1.8" height="1.8" rx="0.4"/><rect x="31.1" y="47.1" width="1.8" height="1.8" rx="0.4"/><rect x="47.1" y="-0.9" width="1.8" height="1.8" rx="0.4"/><rect x="47.1" y="15.1" width="1.8" height="1.8" rx="0.4"/><rect x="47.1" y="31.1" width="1.8" height="1.8" rx="0.4"/><rect x="47.1" y="47.1" width="1.8" height="1.8" rx="0.4"/></g>
-          </svg>
-          <span class="dimline dimline--span" aria-hidden="true"><b>16 in.</b></span>
-          <span class="dimline dimline--all" aria-hidden="true"><b>4 ft</b></span>
+    <div class="sheet__media" data-gallery>
+      <div class="gal__stage" data-reveal-skip>
+          <figure class="gal__shot is-on"><picture><source type="image/avif" sizes="(min-width: 900px) 46vw, 100vw" srcset="img/products/pro-dancers-550.avif"><source type="image/webp" sizes="(min-width: 900px) 46vw, 100vw" srcset="img/products/pro-dancers-550.webp"><img src="img/products/pro-dancers-550.webp" alt="Dancers mid-class in a bright studio on a FiberSprung Pro floor." width="550" height="550" loading="lazy" decoding="async"></picture><figcaption>Pace University, on a Pro floor.</figcaption></figure>
+          <figure class="gal__shot" aria-hidden="true"><picture><source type="image/avif" sizes="(min-width: 900px) 46vw, 100vw" srcset="img/products/class-bw-572.avif 572w"><source type="image/webp" sizes="(min-width: 900px) 46vw, 100vw" srcset="img/products/class-bw-572.webp 572w"><img src="img/products/class-bw-572.webp" alt="An instructor demonstrating a balance to a class of dancers." width="572" height="572" loading="lazy" decoding="async"></picture><figcaption>Class in session.</figcaption></figure>
+          <figure class="gal__shot gal__shot--plan on-canvas" aria-hidden="true">
+            <div class="plan" style="--span:16">
+            <svg viewBox="0 0 48 48" role="img" aria-label="Plan drawing of a 4 foot square of Pro floor. Tubes run every 16 inches in both directions, making three cells by three.">
+              <g class="plan__tube"><line x1="0" y1="-2" x2="0" y2="50"/><line x1="-2" y1="0" x2="50" y2="0"/><line x1="16" y1="-2" x2="16" y2="50"/><line x1="-2" y1="16" x2="50" y2="16"/><line x1="32" y1="-2" x2="32" y2="50"/><line x1="-2" y1="32" x2="50" y2="32"/><line x1="48" y1="-2" x2="48" y2="50"/><line x1="-2" y1="48" x2="50" y2="48"/></g>
+              <g class="plan__node"><rect x="-0.9" y="-0.9" width="1.8" height="1.8" rx="0.4"/><rect x="-0.9" y="15.1" width="1.8" height="1.8" rx="0.4"/><rect x="-0.9" y="31.1" width="1.8" height="1.8" rx="0.4"/><rect x="-0.9" y="47.1" width="1.8" height="1.8" rx="0.4"/><rect x="15.1" y="-0.9" width="1.8" height="1.8" rx="0.4"/><rect x="15.1" y="15.1" width="1.8" height="1.8" rx="0.4"/><rect x="15.1" y="31.1" width="1.8" height="1.8" rx="0.4"/><rect x="15.1" y="47.1" width="1.8" height="1.8" rx="0.4"/><rect x="31.1" y="-0.9" width="1.8" height="1.8" rx="0.4"/><rect x="31.1" y="15.1" width="1.8" height="1.8" rx="0.4"/><rect x="31.1" y="31.1" width="1.8" height="1.8" rx="0.4"/><rect x="31.1" y="47.1" width="1.8" height="1.8" rx="0.4"/><rect x="47.1" y="-0.9" width="1.8" height="1.8" rx="0.4"/><rect x="47.1" y="15.1" width="1.8" height="1.8" rx="0.4"/><rect x="47.1" y="31.1" width="1.8" height="1.8" rx="0.4"/><rect x="47.1" y="47.1" width="1.8" height="1.8" rx="0.4"/></g>
+            </svg>
+            <span class="dimline dimline--span" aria-hidden="true"><b>16 in.</b></span>
+            <span class="dimline dimline--all" aria-hidden="true"><b>4 ft</b></span>
+          </div>
+            <figcaption>Plan view, 4 ft x 4 ft. Tubes at a 16 in. span.</figcaption>
+          </figure>
+      </div>
+        <div class="gal__thumbs" role="group" aria-label="More images">
+          <button type="button" class="gal__thumb" aria-pressed="true" aria-label="Show image 1 of 3: Pace University, on a Pro floor."><img src="img/products/pro-dancers-550.webp" alt="" width="160" height="120" loading="lazy" decoding="async"></button>
+          <button type="button" class="gal__thumb" aria-pressed="false" aria-label="Show image 2 of 3: Class in session."><img src="img/products/class-bw-572.webp" alt="" width="160" height="120" loading="lazy" decoding="async"></button>
+          <button type="button" class="gal__thumb gal__thumb--plan" aria-pressed="false" aria-label="Show image 3 of 3: Plan view, 4 ft x 4 ft. Tubes at a 16 in. span."><svg viewBox="-4 -4 56 56" aria-hidden="true" focusable="false"><g class="plan__tube"><line x1="0" y1="-2" x2="0" y2="50"/><line x1="-2" y1="0" x2="50" y2="0"/><line x1="16" y1="-2" x2="16" y2="50"/><line x1="-2" y1="16" x2="50" y2="16"/><line x1="32" y1="-2" x2="32" y2="50"/><line x1="-2" y1="32" x2="50" y2="32"/><line x1="48" y1="-2" x2="48" y2="50"/><line x1="-2" y1="48" x2="50" y2="48"/></g></svg><span>Plan</span></button>
         </div>
-      <figcaption class="plan-note">Plan view, 4 ft by 4 ft of floor. Lines show the tubes at a 16 in. span.</figcaption>
-    </figure>
-    <div class="sheet__data">
-      <dl class="readout">
+      <dl class="readout readout--grid">
         <div><dt>Type</dt><dd>Basket weave</dd></div>
-        <div><dt>Span</dt><dd>16 in.</dd></div>
-        <div><dt>Height</dt><dd>4.25 in.</dd></div>
         <div><dt>Weight</dt><dd>3.0 lb/sq ft</dd></div>
         <div><dt>Install</dt><dd>1,000 sq ft in 2.5 days</dd></div>
-        <div><dt>Average force reduction</dt><dd>70%</dd></div>
         <div><dt>Average vertical deformation</dt><dd>5.2 mm</dd></div>
       </dl>
+    </div>
+    <div class="sheet__data">
+      <div class="sheet__buy">
       <div class="sheet__price">
         <p class="sheet__label">Starting at</p>
         <p><span class="price__num">$34</span>/sq ft</p>
         <p class="note">Starting price. Your quote includes installation by our crew. Freight is extra. Final cost depends on size, surface, special factors within a room, and location.</p>
       </div>
+      <a class="btn btn--primary" href="contact.html?floor=pro#quote">Get a Pro quote</a>
+      </div>
       <p class="sheet__label" id="pro-users">Used by</p>
-      <ul class="names" aria-labelledby="pro-users">
+      <ul class="names names--inline" aria-labelledby="pro-users">
         <li>Pace University</li>
         <li>Bayou City Ballet</li>
         <li>Kanyok Arts Initiative</li>
         <li>Seattle Movement Arts Center</li>
       </ul>
-      <a class="btn btn--primary" href="contact.html?floor=pro#quote">Get a Pro quote</a>
-    </div>
-    <div class="sheet__photos sheet__photos--one sheet__photos--two">
-      <figure class="shot">
-        <picture>
-          <source type="image/avif" srcset="img/products/pro-dancers-550.avif">
-          <source type="image/webp" srcset="img/products/pro-dancers-550.webp">
-          <img src="img/products/pro-dancers-550.webp" alt="Dancers mid-class in a bright studio on a FiberSprung Pro floor." width="550" height="550" loading="lazy" decoding="async">
-        </picture>
-        <figcaption class="caption">Pace University, on a Pro floor.</figcaption>
-      </figure>
-      <figure class="shot">
-        <picture>
-          <source type="image/avif" sizes="(min-width: 768px) 25vw, 50vw" srcset="img/products/class-bw-572.avif 572w">
-          <source type="image/webp" sizes="(min-width: 768px) 25vw, 50vw" srcset="img/products/class-bw-572.webp 572w">
-          <img src="img/products/class-bw-572.webp" alt="An instructor demonstrating a balance to a class of dancers." width="572" height="572" loading="lazy" decoding="async">
-        </picture>
-        <figcaption class="caption">Class in session.</figcaption>
-      </figure>
     </div>
   </section>
 
-  <section class="sheet grid" id="light" aria-labelledby="light-h">
+  <section class="sheet sheet--v2" id="light" aria-labelledby="light-h">
     <div class="sheet__head">
       <h2 class="sheet__name" id="light-h">Light</h2>
       <p class="sheet__line">Our softest floor.</p>
       <p class="sheet__what">Engineered to bend almost exactly like Pro, with larger fiberglass tubes on a looser 24 in. span. Fewer tubes make it faster to install, less expensive and taller, and the wider pad spacing lets it give a little more, so it is our softest floor. It is sometimes the right choice for a room with a specific height. Custom heights are possible.</p>
+        <dl class="stats">
+          <div><dt>Span</dt><dd>24<span> in.</span></dd></div>
+          <div><dt>Height</dt><dd>5<span> in.</span></dd></div>
+          <div><dt>Install, 1,000 sq ft</dt><dd>2<span> days</span></dd></div>
+        </dl>
     </div>
-    <figure class="sheet__fig">
-      <div class="plan" style="--span:24">
-          <svg viewBox="0 0 48 48" role="img" aria-label="Plan drawing of a 4 foot square of Light floor. Tubes run every 24 inches in both directions, making two cells by two.">
-            <g class="plan__tube"><line x1="0" y1="-2" x2="0" y2="50"/><line x1="-2" y1="0" x2="50" y2="0"/><line x1="24" y1="-2" x2="24" y2="50"/><line x1="-2" y1="24" x2="50" y2="24"/><line x1="48" y1="-2" x2="48" y2="50"/><line x1="-2" y1="48" x2="50" y2="48"/></g>
-            <g class="plan__node"><rect x="-0.9" y="-0.9" width="1.8" height="1.8" rx="0.4"/><rect x="-0.9" y="23.1" width="1.8" height="1.8" rx="0.4"/><rect x="-0.9" y="47.1" width="1.8" height="1.8" rx="0.4"/><rect x="23.1" y="-0.9" width="1.8" height="1.8" rx="0.4"/><rect x="23.1" y="23.1" width="1.8" height="1.8" rx="0.4"/><rect x="23.1" y="47.1" width="1.8" height="1.8" rx="0.4"/><rect x="47.1" y="-0.9" width="1.8" height="1.8" rx="0.4"/><rect x="47.1" y="23.1" width="1.8" height="1.8" rx="0.4"/><rect x="47.1" y="47.1" width="1.8" height="1.8" rx="0.4"/></g>
-          </svg>
-          <span class="dimline dimline--span" aria-hidden="true"><b>24 in.</b></span>
-          <span class="dimline dimline--all" aria-hidden="true"><b>4 ft</b></span>
+    <div class="sheet__media" data-gallery>
+      <div class="gal__stage" data-reveal-skip>
+          <figure class="gal__shot is-on"><picture><source type="image/avif" sizes="(min-width: 900px) 46vw, 100vw" srcset="img/products/light-lemoyne-marley-480.avif 480w, img/products/light-lemoyne-marley-720.avif 720w, img/products/light-lemoyne-marley-960.avif 960w"><source type="image/webp" sizes="(min-width: 900px) 46vw, 100vw" srcset="img/products/light-lemoyne-marley-480.webp 480w, img/products/light-lemoyne-marley-720.webp 720w, img/products/light-lemoyne-marley-960.webp 960w"><img src="img/products/light-lemoyne-marley-720.webp" alt="A dance studio at Le Moyne College with a finished grey marley floor in sunlight." width="960" height="720" loading="lazy" decoding="async"></picture><figcaption>Le Moyne College. Finished in grey marley.</figcaption></figure>
+          <figure class="gal__shot" aria-hidden="true"><picture><source type="image/avif" sizes="(min-width: 900px) 46vw, 100vw" srcset="img/products/light-bronx-grid-480.avif 480w, img/products/light-bronx-grid-720.avif 720w, img/products/light-bronx-grid-960.avif 960w"><source type="image/webp" sizes="(min-width: 900px) 46vw, 100vw" srcset="img/products/light-bronx-grid-480.webp 480w, img/products/light-bronx-grid-720.webp 720w, img/products/light-bronx-grid-960.webp 960w"><img src="img/products/light-bronx-grid-720.webp" alt="The fiberglass grid laid wall to wall in an empty room at Bronx Music Hall." width="960" height="720" loading="lazy" decoding="async"></picture><figcaption>Bronx Music Hall. The grid.</figcaption></figure>
+          <figure class="gal__shot" aria-hidden="true"><picture><source type="image/avif" sizes="(min-width: 900px) 46vw, 100vw" srcset="img/products/light-newnan-plywood-480.avif 480w, img/products/light-newnan-plywood-720.avif 720w, img/products/light-newnan-plywood-960.avif 960w"><source type="image/webp" sizes="(min-width: 900px) 46vw, 100vw" srcset="img/products/light-newnan-plywood-480.webp 480w, img/products/light-newnan-plywood-720.webp 720w, img/products/light-newnan-plywood-960.webp 960w"><img src="img/products/light-newnan-plywood-720.webp" alt="A room at Newnan Theatre Company with the plywood support surface finished across the floor." width="960" height="720" loading="lazy" decoding="async"></picture><figcaption>Newnan Theatre Company. The plywood support surface.</figcaption></figure>
+          <figure class="gal__shot gal__shot--plan on-canvas" aria-hidden="true">
+            <div class="plan" style="--span:24">
+            <svg viewBox="0 0 48 48" role="img" aria-label="Plan drawing of a 4 foot square of Light floor. Tubes run every 24 inches in both directions, making two cells by two.">
+              <g class="plan__tube"><line x1="0" y1="-2" x2="0" y2="50"/><line x1="-2" y1="0" x2="50" y2="0"/><line x1="24" y1="-2" x2="24" y2="50"/><line x1="-2" y1="24" x2="50" y2="24"/><line x1="48" y1="-2" x2="48" y2="50"/><line x1="-2" y1="48" x2="50" y2="48"/></g>
+              <g class="plan__node"><rect x="-0.9" y="-0.9" width="1.8" height="1.8" rx="0.4"/><rect x="-0.9" y="23.1" width="1.8" height="1.8" rx="0.4"/><rect x="-0.9" y="47.1" width="1.8" height="1.8" rx="0.4"/><rect x="23.1" y="-0.9" width="1.8" height="1.8" rx="0.4"/><rect x="23.1" y="23.1" width="1.8" height="1.8" rx="0.4"/><rect x="23.1" y="47.1" width="1.8" height="1.8" rx="0.4"/><rect x="47.1" y="-0.9" width="1.8" height="1.8" rx="0.4"/><rect x="47.1" y="23.1" width="1.8" height="1.8" rx="0.4"/><rect x="47.1" y="47.1" width="1.8" height="1.8" rx="0.4"/></g>
+            </svg>
+            <span class="dimline dimline--span" aria-hidden="true"><b>24 in.</b></span>
+            <span class="dimline dimline--all" aria-hidden="true"><b>4 ft</b></span>
+          </div>
+            <figcaption>Plan view, 4 ft x 4 ft. Tubes at a 24 in. span.</figcaption>
+          </figure>
+      </div>
+        <div class="gal__thumbs" role="group" aria-label="More images">
+          <button type="button" class="gal__thumb" aria-pressed="true" aria-label="Show image 1 of 4: Le Moyne College. Finished in grey marley."><img src="img/products/light-lemoyne-marley-480.webp" alt="" width="160" height="120" loading="lazy" decoding="async"></button>
+          <button type="button" class="gal__thumb" aria-pressed="false" aria-label="Show image 2 of 4: Bronx Music Hall. The grid."><img src="img/products/light-bronx-grid-480.webp" alt="" width="160" height="120" loading="lazy" decoding="async"></button>
+          <button type="button" class="gal__thumb" aria-pressed="false" aria-label="Show image 3 of 4: Newnan Theatre Company. The plywood support surface."><img src="img/products/light-newnan-plywood-480.webp" alt="" width="160" height="120" loading="lazy" decoding="async"></button>
+          <button type="button" class="gal__thumb gal__thumb--plan" aria-pressed="false" aria-label="Show image 4 of 4: Plan view, 4 ft x 4 ft. Tubes at a 24 in. span."><svg viewBox="-4 -4 56 56" aria-hidden="true" focusable="false"><g class="plan__tube"><line x1="0" y1="-2" x2="0" y2="50"/><line x1="-2" y1="0" x2="50" y2="0"/><line x1="24" y1="-2" x2="24" y2="50"/><line x1="-2" y1="24" x2="50" y2="24"/><line x1="48" y1="-2" x2="48" y2="50"/><line x1="-2" y1="48" x2="50" y2="48"/></g></svg><span>Plan</span></button>
         </div>
-      <figcaption class="plan-note">Plan view, 4 ft by 4 ft of floor. Lines show the tubes at a 24 in. span.</figcaption>
-    </figure>
-    <div class="sheet__data">
-      <dl class="readout">
+      <dl class="readout readout--grid">
         <div><dt>Type</dt><dd>Basket weave</dd></div>
-        <div><dt>Span</dt><dd>24 in.</dd></div>
-        <div><dt>Height</dt><dd>5 in.</dd></div>
         <div><dt>Weight</dt><dd>3.0 lb/sq ft</dd></div>
-        <div><dt>Install</dt><dd>1,000 sq ft in 2 days</dd></div>
       </dl>
+    </div>
+    <div class="sheet__data">
+      <div class="sheet__buy">
       <div class="sheet__price">
         <p class="sheet__label">Starting at</p>
         <p><span class="price__num">$28</span>/sq ft</p>
         <p class="note">Starting price. Your quote includes installation by our crew. Freight is extra. Final cost depends on size, surface, special factors within a room, and location.</p>
       </div>
+      <a class="btn btn--primary" href="contact.html?floor=light#quote">Get a Light quote</a>
+      </div>
       <!-- OPEN: Le Moyne naming -->
       <p class="sheet__label" id="light-users">Used by</p>
-      <ul class="names" aria-labelledby="light-users">
+      <ul class="names names--inline" aria-labelledby="light-users">
         <li>Purchase College (SUNY)</li>
         <li>Newport Contemporary Ballet</li>
         <li>Bronx Music Hall</li>
@@ -432,154 +447,105 @@
         <li>Newnan Theatre Company</li>
         <li>Le Moyne College</li>
       </ul>
-      <a class="btn btn--primary" href="contact.html?floor=light#quote">Get a Light quote</a>
-    </div>
-    <div class="sheet__photos">
-      <figure class="shot">
-        <picture>
-            <source type="image/avif" sizes="(min-width: 1248px) 384px, (min-width: 900px) 32vw, 100vw" srcset="img/products/light-bronx-grid-480.avif 480w, img/products/light-bronx-grid-720.avif 720w, img/products/light-bronx-grid-960.avif 960w">
-            <source type="image/webp" sizes="(min-width: 1248px) 384px, (min-width: 900px) 32vw, 100vw" srcset="img/products/light-bronx-grid-480.webp 480w, img/products/light-bronx-grid-720.webp 720w, img/products/light-bronx-grid-960.webp 960w">
-            <img src="img/products/light-bronx-grid-720.webp" alt="The fiberglass grid laid wall to wall in an empty room at Bronx Music Hall." width="960" height="720" loading="lazy" decoding="async">
-          </picture>
-        <figcaption class="caption">Bronx Music Hall. The grid.</figcaption>
-      </figure>
-      <figure class="shot">
-        <picture>
-            <source type="image/avif" sizes="(min-width: 1248px) 384px, (min-width: 900px) 32vw, 100vw" srcset="img/products/light-newnan-plywood-480.avif 480w, img/products/light-newnan-plywood-720.avif 720w, img/products/light-newnan-plywood-960.avif 960w">
-            <source type="image/webp" sizes="(min-width: 1248px) 384px, (min-width: 900px) 32vw, 100vw" srcset="img/products/light-newnan-plywood-480.webp 480w, img/products/light-newnan-plywood-720.webp 720w, img/products/light-newnan-plywood-960.webp 960w">
-            <img src="img/products/light-newnan-plywood-720.webp" alt="A room at Newnan Theatre Company with the plywood support surface finished across the floor." width="960" height="720" loading="lazy" decoding="async">
-          </picture>
-        <figcaption class="caption">Newnan Theatre Company. The plywood support surface.</figcaption>
-      </figure>
-      <figure class="shot">
-        <picture>
-            <source type="image/avif" sizes="(min-width: 1248px) 384px, (min-width: 900px) 32vw, 100vw" srcset="img/products/light-lemoyne-marley-480.avif 480w, img/products/light-lemoyne-marley-720.avif 720w, img/products/light-lemoyne-marley-960.avif 960w">
-            <source type="image/webp" sizes="(min-width: 1248px) 384px, (min-width: 900px) 32vw, 100vw" srcset="img/products/light-lemoyne-marley-480.webp 480w, img/products/light-lemoyne-marley-720.webp 720w, img/products/light-lemoyne-marley-960.webp 960w">
-            <img src="img/products/light-lemoyne-marley-720.webp" alt="A dance studio at Le Moyne College with a finished grey marley floor in sunlight." width="960" height="720" loading="lazy" decoding="async">
-          </picture>
-        <figcaption class="caption">Le Moyne College. Finished in grey marley.</figcaption>
-      </figure>
     </div>
   </section>
 
-  <section class="sheet grid" id="kit" aria-labelledby="kit-h">
+  <section class="sheet sheet--v2" id="kit" aria-labelledby="kit-h">
     <div class="sheet__head">
       <h2 class="sheet__name" id="kit-h">Kit</h2>
       <p class="sheet__line">Cost-effective and long lasting.</p>
       <p class="sheet__what">A single layer floor designed for budget-conscious customers. It matches the force reduction of a basket weave floor, with less deflection. FiberSprung technicians can build it, or your general contractor can, and every Kit comes with design services from FiberSprung. It uses the same materials as our other floors, so it has the same long life.</p>
+        <dl class="stats">
+          <div><dt>Average force reduction</dt><dd>66<span>%</span></dd></div>
+          <div><dt>Height</dt><dd>3<span> in.</span></dd></div>
+          <div><dt>Install, 1,000 sq ft</dt><dd><span>About </span>2<span> days</span></dd></div>
+        </dl>
     </div>
-    <div class="sheet__fig">
-      <figure class="shot">
-        <picture>
-          <source type="image/avif" sizes="(min-width: 900px) 50vw, 100vw" srcset="img/products/kit-install-a-480.avif 480w, img/products/kit-install-a-720.avif 720w, img/products/kit-install-a-960.avif 960w, img/products/kit-install-a-1280.avif 1280w">
-          <source type="image/webp" sizes="(min-width: 900px) 50vw, 100vw" srcset="img/products/kit-install-a-480.webp 480w, img/products/kit-install-a-720.webp 720w, img/products/kit-install-a-960.webp 960w, img/products/kit-install-a-1280.webp 1280w">
-          <img src="img/products/kit-install-a-720.webp" alt="A crew laying a Kit floor across a large studio." width="960" height="720" loading="lazy" decoding="async">
-        </picture>
-        <figcaption class="caption">A Kit floor going down.</figcaption>
-      </figure>
-    </div>
-    <div class="sheet__data">
-      <dl class="readout">
+    <div class="sheet__media" data-gallery>
+      <div class="gal__stage" data-reveal-skip>
+          <figure class="gal__shot is-on"><picture><source type="image/avif" sizes="(min-width: 900px) 46vw, 100vw" srcset="img/products/kit-install-a-480.avif 480w, img/products/kit-install-a-720.avif 720w, img/products/kit-install-a-960.avif 960w, img/products/kit-install-a-1280.avif 1280w"><source type="image/webp" sizes="(min-width: 900px) 46vw, 100vw" srcset="img/products/kit-install-a-480.webp 480w, img/products/kit-install-a-720.webp 720w, img/products/kit-install-a-960.webp 960w, img/products/kit-install-a-1280.webp 1280w"><img src="img/products/kit-install-a-720.webp" alt="A crew laying a Kit floor across a large studio." width="960" height="720" loading="lazy" decoding="async"></picture><figcaption>A Kit floor going down.</figcaption></figure>
+          <figure class="gal__shot" aria-hidden="true"><picture><source type="image/avif" sizes="(min-width: 900px) 46vw, 100vw" srcset="img/products/kit-install-b-480.avif 480w, img/products/kit-install-b-720.avif 720w, img/products/kit-install-b-960.avif 960w, img/products/kit-install-b-1280.avif 1280w"><source type="image/webp" sizes="(min-width: 900px) 46vw, 100vw" srcset="img/products/kit-install-b-480.webp 480w, img/products/kit-install-b-720.webp 720w, img/products/kit-install-b-960.webp 960w, img/products/kit-install-b-1280.webp 1280w"><img src="img/products/kit-install-b-720.webp" alt="The first rows of a Kit floor laid along a mirrored wall." width="960" height="720" loading="lazy" decoding="async"></picture><figcaption>The first rows down.</figcaption></figure>
+          <figure class="gal__shot" aria-hidden="true"><picture><source type="image/avif" sizes="(min-width: 900px) 46vw, 100vw" srcset="img/products/kit-install-c-480.avif 480w, img/products/kit-install-c-720.avif 720w, img/products/kit-install-c-960.avif 960w, img/products/kit-install-c-1280.avif 1280w"><source type="image/webp" sizes="(min-width: 900px) 46vw, 100vw" srcset="img/products/kit-install-c-480.webp 480w, img/products/kit-install-c-720.webp 720w, img/products/kit-install-c-960.webp 960w, img/products/kit-install-c-1280.webp 1280w"><img src="img/products/kit-install-c-720.webp" alt="Plywood sheets being placed across a studio during a Kit install." width="960" height="720" loading="lazy" decoding="async"></picture><figcaption>Plywood going down.</figcaption></figure>
+          <figure class="gal__shot" aria-hidden="true"><picture><source type="image/avif" sizes="(min-width: 900px) 46vw, 100vw" srcset="img/products/kit-install-d-480.avif 480w, img/products/kit-install-d-720.avif 720w, img/products/kit-install-d-960.avif 960w, img/products/kit-install-d-1280.avif 1280w"><source type="image/webp" sizes="(min-width: 900px) 46vw, 100vw" srcset="img/products/kit-install-d-480.webp 480w, img/products/kit-install-d-720.webp 720w, img/products/kit-install-d-960.webp 960w, img/products/kit-install-d-1280.webp 1280w"><img src="img/products/kit-install-d-720.webp" alt="A wide studio during a Kit install, with the floor panels laid out." width="960" height="720" loading="lazy" decoding="async"></picture><figcaption>A wide studio, mid-install.</figcaption></figure>
+      </div>
+        <div class="gal__thumbs" role="group" aria-label="More photos">
+          <button type="button" class="gal__thumb" aria-pressed="true" aria-label="Show photo 1 of 4: A Kit floor going down."><img src="img/products/kit-install-a-480.webp" alt="" width="160" height="120" loading="lazy" decoding="async"></button>
+          <button type="button" class="gal__thumb" aria-pressed="false" aria-label="Show photo 2 of 4: The first rows down."><img src="img/products/kit-install-b-480.webp" alt="" width="160" height="120" loading="lazy" decoding="async"></button>
+          <button type="button" class="gal__thumb" aria-pressed="false" aria-label="Show photo 3 of 4: Plywood going down."><img src="img/products/kit-install-c-480.webp" alt="" width="160" height="120" loading="lazy" decoding="async"></button>
+          <button type="button" class="gal__thumb" aria-pressed="false" aria-label="Show photo 4 of 4: A wide studio, mid-install."><img src="img/products/kit-install-d-480.webp" alt="" width="160" height="120" loading="lazy" decoding="async"></button>
+        </div>
+      <dl class="readout readout--grid">
         <div><dt>Type</dt><dd>Single layer</dd></div>
-        <div><dt>Height</dt><dd>3 in.</dd></div>
-        <div><dt>Install</dt><dd>About 2 days for 1,000 sq ft</dd></div>
-        <div><dt>Average force reduction</dt><dd>66%</dd></div>
         <div><dt>Average vertical deformation</dt><dd>3.5 mm</dd></div>
         <!-- OPEN: Kit weight per sq ft (Micah) -->
       </dl>
+    </div>
+    <div class="sheet__data">
+      <div class="sheet__buy">
       <div class="sheet__price">
         <p class="sheet__label">Starting at</p>
         <p><span class="price__num">$11</span>/sq ft <span class="price__unit">self-install</span></p>
         <p><span class="price__num">$22</span>/sq ft <span class="price__unit">installed by our crew</span></p>
         <p class="note">Starting prices. Freight is extra. Final cost depends on size, surface, special factors within a room, and location.</p>
       </div>
+      <a class="btn btn--primary" href="contact.html?floor=kit#quote">Get a Kit quote</a>
+      </div>
       <p class="sheet__label" id="kit-users">Used by</p>
-      <ul class="names" aria-labelledby="kit-users">
+      <ul class="names names--inline" aria-labelledby="kit-users">
         <li>Salt Creek Ballet</li>
         <li>Serrano High School</li>
         <li>Orza Academy of Ballet</li>
         <li>Dance Barre HTX</li>
         <li>Powerhouse Performing Arts Center</li>
       </ul>
-      <a class="btn btn--primary" href="contact.html?floor=kit#quote">Get a Kit quote</a>
-    </div>
-    <div class="sheet__photos">
-      <figure class="shot">
-        <picture>
-          <source type="image/avif" sizes="(min-width: 768px) 33.4vw, 100vw" srcset="img/products/kit-install-b-480.avif 480w, img/products/kit-install-b-720.avif 720w, img/products/kit-install-b-960.avif 960w, img/products/kit-install-b-1280.avif 1280w">
-          <source type="image/webp" sizes="(min-width: 768px) 33.4vw, 100vw" srcset="img/products/kit-install-b-480.webp 480w, img/products/kit-install-b-720.webp 720w, img/products/kit-install-b-960.webp 960w, img/products/kit-install-b-1280.webp 1280w">
-          <img src="img/products/kit-install-b-720.webp" alt="The first rows of a Kit floor laid along a mirrored wall." width="960" height="720" loading="lazy" decoding="async">
-        </picture>
-        <figcaption class="caption">The first rows down.</figcaption>
-      </figure>
-      <figure class="shot">
-        <picture>
-          <source type="image/avif" sizes="(min-width: 768px) 33.4vw, 100vw" srcset="img/products/kit-install-c-480.avif 480w, img/products/kit-install-c-720.avif 720w, img/products/kit-install-c-960.avif 960w, img/products/kit-install-c-1280.avif 1280w">
-          <source type="image/webp" sizes="(min-width: 768px) 33.4vw, 100vw" srcset="img/products/kit-install-c-480.webp 480w, img/products/kit-install-c-720.webp 720w, img/products/kit-install-c-960.webp 960w, img/products/kit-install-c-1280.webp 1280w">
-          <img src="img/products/kit-install-c-720.webp" alt="Plywood sheets being placed across a studio during a Kit install." width="960" height="720" loading="lazy" decoding="async">
-        </picture>
-        <figcaption class="caption">Plywood going down.</figcaption>
-      </figure>
-      <figure class="shot">
-        <picture>
-          <source type="image/avif" sizes="(min-width: 768px) 33.4vw, 100vw" srcset="img/products/kit-install-d-480.avif 480w, img/products/kit-install-d-720.avif 720w, img/products/kit-install-d-960.avif 960w, img/products/kit-install-d-1280.avif 1280w">
-          <source type="image/webp" sizes="(min-width: 768px) 33.4vw, 100vw" srcset="img/products/kit-install-d-480.webp 480w, img/products/kit-install-d-720.webp 720w, img/products/kit-install-d-960.webp 960w, img/products/kit-install-d-1280.webp 1280w">
-          <img src="img/products/kit-install-d-720.webp" alt="A wide studio during a Kit install, with the floor panels laid out." width="960" height="720" loading="lazy" decoding="async">
-        </picture>
-        <figcaption class="caption">A wide studio, mid-install.</figcaption>
-      </figure>
     </div>
   </section>
 
-  <section class="sheet grid" id="go" aria-labelledby="go-h">
+  <section class="sheet sheet--v2" id="go" aria-labelledby="go-h">
     <div class="sheet__head">
       <h2 class="sheet__name" id="go-h">Go</h2>
       <p class="sheet__line">Portable.</p>
       <p class="sheet__what">A single layer travel floor in 4 ft by 4 ft panels that lock to each other mechanically. One layer of fiberglass is fastened to the underside of each plywood panel. The only tool is an 8 mm hex wrench, which we provide, and any hardware store has one too. A team of four can put down 800 sq ft in two to three hours; a basket weave floor the same size takes about two days.</p>
+        <dl class="stats">
+          <div><dt>Average force reduction</dt><dd>67<span>%</span></dd></div>
+          <div><dt>Height</dt><dd>2.5<span> in.</span></dd></div>
+          <div><dt>Install, 800 sq ft</dt><dd>3<span> hours</span></dd></div>
+        </dl>
     </div>
-    <div class="sheet__fig go-media">
-      <figure class="gorender">
-        <picture>
-          <source type="image/avif" sizes="(min-width: 900px) 50vw, 100vw" srcset="img/products/go-render-dark-600.avif 600w, img/products/go-render-dark-1200.avif 1200w">
-          <source type="image/webp" sizes="(min-width: 900px) 50vw, 100vw" srcset="img/products/go-render-dark-600.webp 600w, img/products/go-render-dark-1200.webp 1200w">
-          <img src="img/products/go-render-dark-1200.webp" alt="A CAD rendering of a Go panel: a plywood sheet with one layer of fiberglass tubes fastened underneath." width="1200" height="386" loading="lazy" decoding="async">
-        </picture>
-        <p class="gorender__tag">One panel. 4 ft x 4 ft, 45 lb.</p>
-      </figure>
-        <figure class="shot">
-          <picture>
-            <source type="image/avif" srcset="img/products/go-performance-480.avif 480w, img/products/go-performance-712.avif 712w" sizes="(min-width: 768px) 360px, 100vw">
-            <source type="image/webp" srcset="img/products/go-performance-480.webp 480w, img/products/go-performance-712.webp 712w" sizes="(min-width: 768px) 360px, 100vw">
-            <img src="img/products/go-performance-480.webp" alt="Dancers performing on a Go floor, with the audience close around them." width="712" height="712" loading="lazy" decoding="async">
-          </picture>
-          <figcaption class="caption">Traverse City Dance Project, performing on a Go floor.</figcaption>
-        </figure>
-    </div>
-    <div class="sheet__data">
-      <dl class="readout">
+    <div class="sheet__media" data-gallery>
+      <div class="gal__stage" data-reveal-skip>
+          <figure class="gal__shot is-on"><picture><source type="image/avif" sizes="(min-width: 900px) 46vw, 100vw" srcset="img/products/go-performance-480.avif 480w, img/products/go-performance-712.avif 712w"><source type="image/webp" sizes="(min-width: 900px) 46vw, 100vw" srcset="img/products/go-performance-480.webp 480w, img/products/go-performance-712.webp 712w"><img src="img/products/go-performance-480.webp" alt="Dancers performing on a Go floor, with the audience close around them." width="712" height="712" loading="lazy" decoding="async"></picture><figcaption>Traverse City Dance Project, performing on a Go floor.</figcaption></figure>
+          <figure class="gal__shot gal__shot--render" aria-hidden="true"><picture><source type="image/avif" sizes="(min-width: 900px) 30vw, 60vw" srcset="img/products/go-render-dark-600.avif 600w, img/products/go-render-dark-1200.avif 1200w"><source type="image/webp" sizes="(min-width: 900px) 30vw, 60vw" srcset="img/products/go-render-dark-600.webp 600w, img/products/go-render-dark-1200.webp 1200w"><img src="img/products/go-render-dark-1200.webp" alt="A CAD rendering of a Go panel: a plywood sheet with one layer of fiberglass tubes fastened underneath." width="1200" height="386" loading="lazy" decoding="async"></picture><figcaption>One panel. 4 ft x 4 ft, 45 lb.</figcaption></figure>
+      </div>
+        <div class="gal__thumbs" role="group" aria-label="More images">
+          <button type="button" class="gal__thumb" aria-pressed="true" aria-label="Show image 1 of 2: Traverse City Dance Project, performing on a Go floor."><img src="img/products/go-performance-480.webp" alt="" width="160" height="120" loading="lazy" decoding="async"></button>
+          <button type="button" class="gal__thumb gal__thumb--render" aria-pressed="false" aria-label="Show image 2 of 2: One panel. 4 ft x 4 ft, 45 lb."><img src="img/products/go-render-dark-600.webp" alt="" width="600" height="193" loading="lazy" decoding="async"><span>Panel</span></button>
+        </div>
+      <dl class="readout readout--grid">
         <div><dt>Type</dt><dd>Single layer travel floor</dd></div>
         <div><dt>Panel</dt><dd>4 ft x 4 ft</dd></div>
-        <div><dt>Height</dt><dd>2.5 in.</dd></div>
         <div><dt>Two panels nested</dt><dd>3.25 in.</dd></div>
         <div><dt>Weight</dt><dd>45 lb per panel</dd></div>
-        <div><dt>Install</dt><dd>800 sq ft in 3 hours</dd></div>
-        <div><dt>Average force reduction</dt><dd>67%</dd></div>
         <div><dt>Average vertical deformation</dt><dd>5.6 mm</dd></div>
       </dl>
+    </div>
+    <div class="sheet__data">
+      <div class="sheet__buy">
       <div class="sheet__price">
         <p class="sheet__label">Starting at</p>
         <p><span class="price__num">$450</span> per 4 ft x 4 ft panel</p>
         <p class="note">Starting prices. Freight is extra. Final cost depends on size, surface, special factors within a room, and location.</p>
       </div>
+      <a class="btn btn--primary" href="contact.html?floor=go#quote">Get a Go quote</a>
+      </div>
       <p class="sheet__label" id="go-users">Used by</p>
-      <ul class="names" aria-labelledby="go-users">
+      <ul class="names names--inline" aria-labelledby="go-users">
         <li>NBCUniversal</li>
         <li>Traverse City Dance Project</li>
         <li>University of Southern California</li>
         <li>Dayton Ballet</li>
         <li>Home studios nationwide</li>
       </ul>
-      <a class="btn btn--primary" href="contact.html?floor=go#quote">Get a Go quote</a>
     </div>
   </section>
 

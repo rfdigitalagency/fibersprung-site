@@ -280,3 +280,33 @@
     rows.forEach(function (r) { io.observe(r); });
   }
 })();
+/* Nov 29: Products photo galleries. Thumbnails swap the large photo; the hidden photos stay out of the
+   accessibility tree. */
+(function () {
+  [].forEach.call(document.querySelectorAll("[data-gallery]"), function (g) {
+    var shots = g.querySelectorAll(".gal__shot"), thumbs = g.querySelectorAll(".gal__thumb");
+    [].forEach.call(thumbs, function (t, i) {
+      t.addEventListener("click", function () {
+        [].forEach.call(shots, function (s, j) {
+          s.classList.toggle("is-on", i === j);
+          if (i === j) { s.removeAttribute("aria-hidden"); } else { s.setAttribute("aria-hidden", "true"); }
+        });
+        [].forEach.call(thumbs, function (u, j) { u.setAttribute("aria-pressed", i === j ? "true" : "false"); });
+      });
+    });
+  });
+})();
+/* Nov 29: a 1 / 3 counter on each gallery's large image, kept in step with the thumbnails. */
+(function () {
+  [].forEach.call(document.querySelectorAll("[data-gallery]"), function (g) {
+    var thumbs = g.querySelectorAll(".gal__thumb"), stage = g.querySelector(".gal__stage");
+    if (thumbs.length < 2 || !stage) { return; }
+    var c = document.createElement("span");
+    c.className = "gal__count"; c.setAttribute("aria-hidden", "true");
+    c.textContent = "1 / " + thumbs.length;
+    stage.appendChild(c);
+    [].forEach.call(thumbs, function (t, i) {
+      t.addEventListener("click", function () { c.textContent = (i + 1) + " / " + thumbs.length; });
+    });
+  });
+})();
