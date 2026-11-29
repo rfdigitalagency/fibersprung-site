@@ -1489,3 +1489,47 @@ figure:has(> figcaption.caption) img { display: block; }
   .layers-pin .step--surface .step__body { min-height: 0; }
   .layers-pin .layers__end { margin-top: var(--s-6); }
 }
+/* Nov 29: Choose your floor gets its photos. Phones and tablets: a square thumbnail leads each row.
+   Desktop: one large photo beside the list shows the floor you point at, tab to or scroll past. */
+.range--simple .floor { grid-template-columns: 72px minmax(0, 1fr); column-gap: var(--s-4); row-gap: var(--s-2); }
+.range--simple .floor__thumb { grid-row: 1 / span 3; align-self: start; display: block; width: 72px; height: 72px; background: var(--gray-1); }
+.range--simple .floor__thumb img { width: 100%; height: 100%; object-fit: cover; }
+.range--simple .floor__id, .range--simple .floor__price, .range--simple .floor__go { grid-column: 2 / -1; }
+.range--simple .floor__go { text-align: left; }
+.range--simple .floor__price .price__unit { display: inline-block; }
+@media (min-width: 600px) and (max-width: 1023px) {
+  .range--simple .floor__thumb { width: 96px; height: 96px; grid-row: 1 / span 2; }
+  .range--simple .floor { grid-template-columns: 96px minmax(0, 1fr) auto; column-gap: var(--s-5); }
+  .range--simple .floor__price { grid-column: 2; }
+  .range--simple .floor__go { grid-column: 3; text-align: right; }
+}
+.range__view { display: none; }
+@media (min-width: 1024px) {
+  .range__body { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--s-8); align-items: start; }
+  .range--simple .floor { position: relative; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "id price" "id go"; row-gap: var(--s-2); align-items: center; padding-block: var(--s-5); }
+  .range--simple .floor__thumb { display: none; }
+  .range--simple .floor__id { grid-area: id; grid-column: auto; transition: translate .35s cubic-bezier(.2, .7, .2, 1); }
+  .range--simple .floor__price { grid-area: price; grid-column: auto; align-self: end; text-align: right; }
+  .range--simple .floor__go { grid-area: go; grid-column: auto; align-self: start; justify-self: end; text-align: right; }
+  .range--simple .price__num { font-size: 2rem; }
+  .range--simple .floor::before { content: ""; position: absolute; left: 0; top: var(--s-5); bottom: var(--s-5); width: 4px; background: var(--green); transform: scaleY(0); transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+  .range--simple .floor.is-active::before { transform: scaleY(1); }
+  .range--simple .floor.is-active .floor__id { translate: var(--s-5) 0; }
+  .range--simple .floor__name a { transition: color .2s ease; }
+  .range--simple .floor.is-active .floor__name a { color: var(--green); }
+  .range__view { display: block; position: sticky; top: 96px; margin: 0; margin-top: calc(var(--fs-label) * 1.3 + var(--s-3)); aspect-ratio: 4 / 5; max-height: calc(100svh - 128px); overflow: hidden; background: var(--gray-1); }
+  .range__shot { position: absolute; inset: 0; opacity: 0; transition: opacity .45s ease; }
+  .range__shot.is-on { opacity: 1; }
+  .range__shot img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); transform: scale(1.04); transition: transform 1.2s cubic-bezier(.2, .7, .2, 1); }
+  .range__shot.is-on img { transform: scale(1); }
+  .range__view::after { content: ""; position: absolute; inset: auto 0 0; height: 30%; background: linear-gradient(to top, rgba(0, 0, 0, .7), transparent); pointer-events: none; }
+  .range__chip { position: absolute; z-index: 1; left: 0; top: 0; padding: var(--s-2) var(--s-4); background: var(--green); color: var(--black); font: 700 1.5rem / 1 var(--font-head); text-transform: uppercase; }
+  .range__cap { position: absolute; z-index: 1; left: var(--s-4); right: var(--s-4); bottom: var(--s-4); color: var(--white); font-size: var(--fs-label); font-weight: 500; }
+}
+@media (min-width: 1024px) and (max-width: 1247px) {
+  .range--simple .floor__price .price__unit { display: block; margin: 2px 0 0; }
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+  .range__shot, .range__shot img, .range--simple .floor__id, .range--simple .floor::before { transition: none; }
+  .range__shot img { transform: none; }
+}

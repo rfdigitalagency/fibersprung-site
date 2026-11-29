@@ -245,3 +245,38 @@
     seen.observe(stage);
   }
 })();
+/* Nov 29: Choose your floor. On desktop the large photo shows the row you point at or tab to; while the
+   pointer is elsewhere, it follows the row passing the middle of the screen as you scroll. */
+(function () {
+  var view = document.querySelector(".range__view");
+  if (!view) { return; }
+  var rows = [].slice.call(document.querySelectorAll(".range [data-view]"));
+  var shots = [].slice.call(view.querySelectorAll("[data-shot]"));
+  var chip = view.querySelector(".range__chip"), cap = view.querySelector(".range__cap");
+  var lists = document.querySelector(".range__lists"), hovering = false, current = null;
+  function set(row) {
+    if (row === current) { return; }
+    current = row;
+    rows.forEach(function (r) { r.classList.toggle("is-active", r === row); });
+    shots.forEach(function (s) {
+      var on = s.getAttribute("data-shot") === row.getAttribute("data-view");
+      s.classList.toggle("is-on", on);
+      if (on) { cap.textContent = s.getAttribute("data-cap"); }
+    });
+    chip.textContent = row.getAttribute("data-name");
+  }
+  rows.forEach(function (r) {
+    r.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { set(r); } });
+    r.addEventListener("focusin", function () { set(r); });
+  });
+  lists.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { hovering = true; } });
+  lists.addEventListener("pointerleave", function () { hovering = false; });
+  set(rows[0]);
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (en) {
+      if (hovering) { return; }
+      en.forEach(function (e) { if (e.isIntersecting) { set(e.target); } });
+    }, { rootMargin: "-48% 0px -51% 0px" });
+    rows.forEach(function (r) { io.observe(r); });
+  }
+})();
