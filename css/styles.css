@@ -1628,3 +1628,48 @@ figure:has(> figcaption.caption) img { display: block; }
 .jump--split .jump__label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gray-3); }
 @media (prefers-reduced-motion: reduce) { .jump--split a::after { transition: none; } }
 @media (max-width: 479px) { .jump--split a { gap: 8px; padding: 0 12px 0 14px; } }
+/* Nov 29: Products floor sheets as separate cards in one set. Each floor sits on a light grey card with a green
+   top edge and a "01 / 04" marker; white space between cards. Phones and tablets: cards run edge to edge. */
+.sheets { counter-reset: floor; }
+.sheets .sheet--v2 { position: relative; counter-increment: floor; margin-inline: calc(-1 * var(--margin)); padding: var(--s-6) var(--margin) var(--s-7); background: var(--canvas); border-top: 4px solid var(--green); }
+.sheets .sheet--v2 + .sheet--v2 { margin-top: var(--s-6); }
+.sheets .sheet--v2::before { content: counter(floor, decimal-leading-zero) " / 04"; position: absolute; top: var(--s-4); right: var(--margin); font: 600 0.75rem / 1 var(--font-body); letter-spacing: 0.08em; color: var(--gray-1); }
+@media (min-width: 1024px) {
+  .sheets .sheet--v2 { margin-inline: 0; padding: var(--s-8) var(--s-8) var(--s-8); }
+  .sheets .sheet--v2 + .sheet--v2 { margin-top: var(--s-7); }
+  .sheets .sheet--v2::before { top: var(--s-5); right: var(--s-6); }
+}
+/* Nov 29: Home, Moveable, repairable, resellable. The asset line as a lede beside the heading, the three words
+   as three white cards (green top edge, green step number), the two Bronx photos side by side at one height,
+   and "We are your flooring partner for life." as the closing line with the link. */
+.payoff--v2 .payoff__head { row-gap: var(--s-5); margin-bottom: var(--s-7); }
+.payoff--v2 .payoff__head .rule-head { grid-column: 1 / -1; margin: 0; }
+.payoff__lede { grid-column: 1 / -1; max-width: 28em; font-size: var(--fs-lede); font-weight: 500; line-height: 1.35; }
+.pillars { display: grid; gap: var(--s-4); margin: 0; padding: 0; list-style: none; }
+.pillar { padding: var(--s-5) var(--s-5) var(--s-6); background: var(--white); border-top: 4px solid var(--green); }
+.pillar .num { background: var(--green); color: var(--black); }
+.pillar__name { margin: var(--s-4) 0 var(--s-2); font: 700 clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem) / 1 var(--font-head); text-transform: uppercase; }
+.payoff__photos { display: grid; gap: var(--s-2); margin-top: var(--s-6); }
+.payoff__photos figure { margin: 0; }
+.payoff__photos img { display: block; width: 100%; height: auto; }
+.payoff__photos .payoff__lead img { aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 45%; }
+.payoff__foot { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s-3) var(--s-6); margin-top: var(--s-6); padding-top: var(--s-5); border-top: 1px solid var(--gray-2); }
+.payoff__partner { font: 700 clamp(1.5rem, 1.2rem + 1vw, 2rem) / 1.1 var(--font-head); text-transform: uppercase; }
+.payoff__link { font-weight: 600; }
+@media (min-width: 768px) {
+  .pillars { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); }
+  .payoff__photos { display: flex; align-items: flex-start; }
+  .payoff__photos .payoff__lead { flex: 0.75 1 0; }
+  .payoff__photos .payoff__second { flex: 1.3333 1 0; }
+  .payoff__photos .payoff__lead img { aspect-ratio: 3 / 4; }
+}
+@media (min-width: 900px) {
+  .payoff--v2 .payoff__head .rule-head { grid-column: 1 / span 6; }
+  .payoff__lede { grid-column: 8 / -1; align-self: end; }
+}
+@media (max-width: 767px) {
+  .pillar { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: var(--s-3); padding: var(--s-4) var(--s-5) var(--s-5); }
+  .pillar__name { margin: 0; }
+  .pillar p { grid-column: 1 / -1; margin-top: var(--s-3); }
+  .pillars { gap: var(--s-3); }
+}
