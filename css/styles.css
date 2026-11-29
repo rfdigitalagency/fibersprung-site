@@ -329,7 +329,7 @@ strong { font-weight: 600; }
 .plate__outline path { fill: none; stroke: var(--orange); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 .plate__edge { fill: none; stroke: var(--orange); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 /* "Choose your surface": the marley render is clipped to its own sheet and laid on the plywood render */
-[data-surface="choice"] .plate__marley { clip-path: polygon(48.1% 6.9%, 85.35% 64.5%, 32.5% 97.6%, 1.05% 31.7%); }
+[data-surface="choice"] .plate__marley { clip-path: polygon(47.858% 6.640%, 85.520% 64.356%, 32.472% 97.703%, 0.739% 31.686%); /* measured from the render, Nov 29 */ }
 
 /* Callouts. Orange is drawn over canvas only, never across wood or marley.
    Positions are percentages of the shared 2874 x 2406 render box. */
@@ -351,7 +351,7 @@ strong { font-weight: 600; }
     --x0: calc(var(--lx) * 1cqw); --y0: calc(var(--sy) * 1cqh);
     --dx: calc(var(--ex, var(--ax)) * 1cqw - var(--x0)); --dy: calc(var(--ey, var(--ay)) * 1cqh - var(--y0));
     display: block; position: absolute; left: var(--x0); top: var(--y0);
-    width: calc(hypot(var(--dx), var(--dy)) - var(--trim, 0) * 1cqw); height: 0;
+    width: calc(hypot(var(--dx), var(--dy)) - var(--trim, 0) * 1cqw + var(--join, 0px)); height: 0;
     border-top: var(--line-annot) solid var(--orange);
     transform-origin: 0 0; rotate: atan2(var(--dy), var(--dx));
   }
@@ -359,23 +359,25 @@ strong { font-weight: 600; }
 @container (min-width: 480px) { .callout__label { font-size: var(--fs-small); } }
 /* Where each callout sits, in percent of the render box.
    a = the part. l = where the label's rule starts (its right end on right-aligned labels).
-   s = the rule's height. e = where the leader ends, when there is no box. mw = label max width. */
-.co-fitting { --ax: 22.7; --ay: 22.0; --bs: 3.4; --lx: 18; --sy: 9; --trim: 2; }
-.co-tube { --ax: 21.0; --ay: 57.7; --bs: 2.4; --lx: 2; --sy: 84; --mw: 18; --trim: 1.4; }
-.co-bracket, .co-perimeter { --ax: 82.8; --ay: 66.7; --bs: 3; --lx: 77; --sy: 84; --trim: 1.8; }
+   s = the rule's height. e = where the leader ends, when there is no box. mw = label max width.
+   trim = exact distance from the box center to its rounded border along the leader (Nov 29, measured);
+   join = 1px into the 1.5px border so the leader always touches. e points sit on the measured sheet edges. */
+.co-fitting { --ax: 22.7; --ay: 22.0; --bs: 3.4; --lx: 18; --sy: 9; --trim: 1.852; --join: 1px; }
+.co-tube { --ax: 21.0; --ay: 57.7; --bs: 2.4; --lx: 2; --sy: 84; --mw: 18; --trim: 1.471; --join: 1px; }
+.co-bracket, .co-perimeter { --ax: 82.8; --ay: 66.7; --bs: 3; --lx: 77; --sy: 84; --trim: 1.616; --join: 1px; }
 .co-bracket { --mw: 23; }
 .co-perimeter { --mw: 21; }
-.co-plywood { --lx: 24; --sy: 9; --ex: 26; --ey: 18.2; }
-.co-hardwood { --lx: 21; --sy: 9; --ex: 23; --ey: 19.6; }
-.co-marley { --lx: 15; --sy: 9; --ex: 17; --ey: 22.6; }
+.co-plywood { --lx: 24; --sy: 9; --ex: 26; --ey: 18.775; }
+.co-hardwood { --lx: 21; --sy: 9; --ex: 23; --ey: 20.111; }
+.co-marley { --lx: 15; --sy: 9; --ex: 17; --ey: 23.042; }
 @container (max-width: 619px) {
-  .co-fitting { --lx: 33; }
-  .co-tube { --sy: 80; --mw: 22; }
-  .co-bracket { --lx: 71; --sy: 80; --mw: 27; }
-  .co-perimeter { --lx: 68; --mw: 31; --sy: 80; }
-  .co-plywood { --lx: 32; --mw: 30; --sy: 12; --ex: 33; --ey: 14.6; }
-  .co-hardwood { --lx: 26; --mw: 24; --sy: 12; --ex: 27; --ey: 17.4; }
-  .co-marley { --lx: 29; --ex: 30; --ey: 15.8; }
+  .co-fitting { --lx: 33; --trim: 2.093; }
+  .co-tube { --sy: 80; --mw: 22; --trim: 1.478; }
+  .co-bracket { --lx: 71; --sy: 80; --mw: 27; --trim: 1.847; }
+  .co-perimeter { --lx: 68; --mw: 31; --sy: 80; --trim: 1.815; }
+  .co-plywood { --lx: 32; --mw: 30; --sy: 12; --ex: 33; --ey: 15.050; }
+  .co-hardwood { --lx: 26; --mw: 24; --sy: 12; --ex: 27; --ey: 17.984; }
+  .co-marley { --lx: 29; --ex: 30; --ey: 16.132; }
 }
 
 @media (min-width: 900px) {
@@ -1302,4 +1304,188 @@ figure:has(> figcaption.caption) img { display: block; }
   .logorun { -webkit-mask-image: none; mask-image: none; }
   .logorun__list { flex: 1; flex-wrap: wrap; justify-content: center; gap: var(--s-4) var(--s-6); padding: 0; animation: none; }
   .logorun__list[aria-hidden] { display: none; }
+}
+
+/* Home "From the grid up." photo field (Nov 29) */
+.field__head { row-gap: var(--s-5); margin-bottom: var(--s-7); }
+.field__head .rule-head, .field__lede { grid-column: 1 / -1; }
+.field__lede { max-width: var(--measure); color: var(--gray-3); }
+.field__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); }
+.field__item { position: relative; margin: 0; overflow: hidden; background: #111; aspect-ratio: 1; }
+.field__item--a { grid-column: 1 / -1; }
+.field__item picture, .field__item img { display: block; width: 100%; height: 100%; }
+.field__item img { object-fit: cover; transition: transform 1.2s cubic-bezier(.2, .7, .2, 1); }
+@media (hover: hover) { .field__item:hover img { transform: scale(1.04); } }
+@media (min-width: 768px) {
+  .field__head { align-items: end; }
+  .field__head .rule-head { grid-column: 1 / span 6; }
+  .field__lede { grid-column: 7 / -1; }
+  .field__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-4); }
+  .field__item { grid-column: span 3; }
+  .field__item--a { grid-column: 1 / span 7; grid-row: 1 / span 2; aspect-ratio: auto; }
+  .field__item--a picture { position: absolute; inset: 0; }
+  .field__item--b, .field__item--c { grid-column: 8 / -1; aspect-ratio: 4 / 3; }
+}
+
+/* Motion (Nov 29): scroll reveals and count-up numbers, set up by js/site.js only when motion is allowed.
+   Nothing is hidden without JS, and anything already on screen at load is never hidden. */
+.motion [data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity .9s ease, transform .9s cubic-bezier(.2, .7, .2, 1); transition-delay: var(--d, 0s); }
+.motion [data-reveal].is-in { opacity: 1; transform: none; }
+@media print { .motion [data-reveal] { opacity: 1; transform: none; } }
+
+/* Hero settle: the photo eases in from slightly larger on load. CSS only, so it starts with the first paint. */
+.hero__media { overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero__media img { animation: hero-settle 2.4s cubic-bezier(.2, .7, .2, 1) both; transform-origin: 60% 50%; }
+}
+@keyframes hero-settle { from { transform: scale(1.07); } to { transform: none; } }
+
+/* Home hero v5 (Nov 29): the photo breaks its own frame. Box and spill are cut from one black-and-white
+   pass of IMG_7701 at the same scale: the box starts at x 1100 of the original, the spill is x 0 to 1100,
+   cut along the plywood edge and fading out to the left. Both are sized from the box (container units),
+   so the seam lines up at every width. The spill is static: it is in place from the first paint. */
+.hero__spill { display: none; }
+@media (min-width: 768px) {
+  .hero { overflow: clip; }
+  .hero__media { right: 0; container-type: size; overflow: visible; }
+  .hero__media .hero__box { position: absolute; inset: 0; overflow: hidden; }
+  .hero__media .hero__box img { position: absolute; top: 0; left: 0; max-width: none; width: auto; height: max(100cqh, 83.16cqw); }
+  .hero__media .hero__spill { display: block; position: absolute; top: 0; right: calc(100% - 2px); height: max(100cqh, 83.16cqw); aspect-ratio: 1100 / 1600; pointer-events: none; }
+  .hero__media .hero__spill img { display: block; width: 100%; height: 100%; }
+  .hero__in { z-index: 2; }
+  .hero .display, .hero .lede { text-shadow: 0 2px 16px rgba(0, 0, 0, .7); }
+}
+@media (max-width: 1023px) { .hero__media .hero__spill { display: none; } }
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .hero__media img { animation: none; }
+}
+@media (min-width: 1024px) {
+  .hero__text { position: relative; }
+  .hero__text::before { /* soft shade so the text reads over the grid */ content: ""; position: absolute; z-index: -1; left: -6%; right: -14%; top: 38%; bottom: -14%;
+    background: radial-gradient(closest-side, rgba(0,0,0,.6), rgba(0,0,0,.35) 60%, transparent); pointer-events: none; }
+}
+
+/* X-ray floor (Nov 29): Home, "One room". Finished marley on top; the grid photo from the same spot shows
+   through a lens on mouse devices, or left of a drag line on touch. --x, --y set by js/site.js. */
+.xray-wrap { margin-bottom: var(--s-7); }
+.xray { margin: 0; --r: clamp(84px, 12vw, 160px); }
+.xray__stage { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: #1a1a1a; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.xray__stage picture, .xray__stage img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.xray__stage img { object-fit: cover; }
+.xray__under { clip-path: circle(var(--r) at var(--x) var(--y)); }
+.xray__ring { position: absolute; left: var(--x); top: var(--y); width: calc(var(--r) * 2); height: calc(var(--r) * 2); translate: -50% -50%;
+  border: 2px solid var(--green); border-radius: 50%; box-shadow: 0 0 0 1px rgba(0, 0, 0, .35), 0 14px 40px rgba(0, 0, 0, .45); pointer-events: none; }
+.xray__tag { position: absolute; padding: 4px 10px; border-radius: 999px; background: var(--black); color: var(--white);
+  font: 500 var(--fs-small) / 1.2 var(--font-body); white-space: nowrap; pointer-events: none; }
+.xray__ring .xray__tag { left: 50%; bottom: -14px; translate: -50% 0; color: var(--green); }
+.xray__split { display: none; }
+.xray.is-live .xray__stage { cursor: none; }
+.xray.is-split .xray__stage { cursor: ew-resize; }
+.xray.is-split .xray__under { clip-path: inset(0 calc(100% - var(--x)) 0 0); }
+.xray.is-split .xray__ring { display: none; }
+.xray.is-split .xray__split { display: block; position: absolute; inset: 0 auto 0 var(--x); width: 0; border-left: 2px solid var(--green); pointer-events: none; }
+.xray__knob { position: absolute; top: 50%; left: 0; width: 44px; height: 44px; translate: -50% -50%; border-radius: 50%; background: var(--green);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .4); }
+.xray__knob::before, .xray__knob::after { content: ""; position: absolute; top: 50%; width: 0; height: 0; border-block: 6px solid transparent; translate: 0 -50%; }
+.xray__knob::before { left: 9px; border-right: 8px solid var(--black); }
+.xray__knob::after { right: 9px; border-left: 8px solid var(--black); }
+.xray__tag--l, .xray__tag--r { top: 12px; }
+.xray__tag--l { right: 12px; color: var(--green); }
+.xray__tag--r { left: 12px; }
+.xray__cap { margin-top: var(--s-3); font-size: var(--fs-label); color: var(--fg-2); }
+.xray__hint { display: none; margin-right: .35em; color: var(--fg); font-weight: 500; }
+.xray.is-live:not(.is-split) .xray__hint--lens, .xray.is-live.is-split .xray__hint--drag { display: inline; }
+.xray:has(.xray__range:focus-visible) .xray__stage { outline: 3px solid var(--green); outline-offset: 3px; }
+
+/* Nov 29: quote form marks the two required fields; social handle; icons larger, green on the black footer */
+.field__req { color: var(--fg); margin-left: 2px; }
+.quote__req { margin-top: calc(var(--s-3) * -1); margin-bottom: var(--s-5); font-size: var(--fs-label); color: var(--fg-2); }
+.soc__handle { margin-bottom: var(--s-3); font-weight: 500; }
+.soc__ico { width: 22px; height: 22px; }
+.site-footer__social .soc__ico { fill: var(--green); }
+.site-footer__social a:hover .soc__ico { fill: var(--white); }
+.lines__social-label strong { font-weight: 600; }
+
+/* About origin (Nov 29): founders photo with the early workshop beneath it */
+.origin__media { grid-column: 1 / -1; margin-bottom: var(--s-6); }
+.origin__media .origin__photo { margin: 0; }
+.origin__media img { display: block; width: 100%; height: auto; }
+.origin__early { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); margin-top: var(--s-3); }
+.origin__early figure { margin: 0; }
+.origin__early-cap { grid-column: 1 / -1; font-size: var(--fs-label); color: var(--fg-2); }
+@media (min-width: 768px) {
+  .origin__media { grid-column: 1 / span 6; margin-bottom: 0; }
+}
+
+/* Home comparison (Nov 29): a black band between the white thesis and the grey layer story, a full column of
+   space between the text and the table, and rows sized to their content instead of stretched to the text. */
+.compare .compare__table { align-self: start; }
+.compare.on-dark .compare__table tbody .is-fs { background: #121a08; color: var(--green); border-top-color: #2b3d12; }
+.compare.on-dark .compare__text p { color: var(--gray-3); }
+@media (min-width: 1024px) {
+  .compare__text { grid-column: 1 / span 4; }
+  .compare__table { grid-column: 6 / -1; }
+  .compare__table th, .compare__table td { padding-block: var(--s-5); }
+}
+
+/* Home technology band v2 (Nov 29): the grid photo is the background of the whole section, darkened, with the
+   heading over it and the materials on frosted cards (green top edge). Replaces the green band (Ryan: too bright). */
+.tech.on-dark { position: relative; padding-top: 0; isolation: isolate; }
+.tech .tech__photo { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+.tech .tech__photo picture, .tech .tech__photo img { width: 100%; height: 100%; }
+.tech .tech__photo img { object-fit: cover; object-position: 50% 50%; }
+.tech .tech__photo::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,.55) 35%, rgba(0,0,0,.82) 100%),
+              linear-gradient(90deg, rgba(0,0,0,.55), rgba(0,0,0,0) 60%); }
+.tech .tech__in { padding-block: clamp(6rem, 4rem + 8vw, 11rem) var(--section-y); }
+.tech .tech__text .rule-head { font-size: var(--fs-page); }
+.tech .tech__text p { font-size: var(--fs-lede); max-width: 30em; }
+.tech .materials { border: 0; gap: var(--s-3); }
+.tech .materials > div { background: rgba(10,10,10,.55); -webkit-backdrop-filter: blur(10px) saturate(120%); backdrop-filter: blur(10px) saturate(120%);
+  border: 1px solid rgba(255,255,255,.14); border-top: 3px solid var(--green); border-radius: var(--radius); padding: var(--s-5) var(--s-4); }
+.tech .materials dt { color: var(--gray-3); font-size: var(--fs-small); }
+.tech .materials dd { font-size: clamp(1.0625rem, 0.95rem + 0.45vw, 1.3125rem); font-weight: 600; line-height: 1.25; margin-top: var(--s-2); }
+@media (max-width: 767px) {
+  .tech .materials { display: grid; grid-template-columns: 1fr 1fr; }
+  .tech .materials > div:last-child { grid-column: 1 / -1; }
+}
+
+/* Home origin (Nov 29): founders photo with the early workshop layered over its lower right corner */
+.origin__stack { position: relative; margin-bottom: calc(var(--s-6) + 12%); }
+.origin__stack > picture img { display: block; width: 86%; height: auto; }
+.origin__inset { position: absolute; right: 0; bottom: -12%; width: 52%; box-shadow: 0 18px 40px rgba(0, 0, 0, .28); outline: 6px solid var(--white); }
+.origin__inset img { display: block; width: 100%; height: auto; }
+@media (min-width: 768px) {
+  .origin__stack { margin-bottom: 0; align-self: center; }
+}
+/* Home layer story step 1 (Nov 29): Micah's Bronx Music Hall layout as a CAD sheet. The linework is his
+   PDF, traced in orange and drawn in on scroll; measurements and the bill of materials are his, set as text. */
+.plate__cad .cad-fine { fill: none; stroke: var(--orange); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.plate__cad .cad-heavy { fill: none; stroke: var(--orange); stroke-width: 1.75; vector-effect: non-scaling-stroke; }
+.plate__cad .cad-fill { fill: var(--orange); stroke: none; }
+.cad__labels { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; pointer-events: none; }
+.cad__dim { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); translate: -50% -50%; padding: 0 3px;
+  background: var(--canvas); color: var(--black); font: 500 clamp(0.625rem, 2.6cqw, 0.8125rem) / 1 var(--font-body);
+  font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cad__dim--v { rotate: -90deg; }
+.cad__bom { position: absolute; left: 66%; top: 18%; width: 31%; border-top: var(--line-annot) solid var(--orange); padding-top: 6px; }
+.cad__bom-title { margin: 0 0 4px; font: 600 clamp(0.6875rem, 2.8cqw, 0.875rem) / 1.2 var(--font-body); color: var(--black); }
+.cad__bom table { border-collapse: collapse; width: 100%; font: 400 clamp(0.625rem, 2.5cqw, 0.8125rem) / 1.35 var(--font-body); color: var(--black); }
+.cad__bom td { padding: 1px 0; border-bottom: 1px solid rgba(219, 104, 27, .35); vertical-align: top; }
+.cad__bom td:first-child { width: 2.6em; font-variant-numeric: tabular-nums; font-weight: 600; }
+.cad__title { position: absolute; left: 66%; bottom: 14%; width: 31%; margin: 0; padding-top: 6px; border-top: var(--line-annot) solid var(--orange);
+  font: 400 clamp(0.625rem, 2.5cqw, 0.8125rem) / 1.35 var(--font-body); color: var(--fg-2, #4f4f4f); }
+.cad__title strong { display: block; color: var(--black); font-weight: 600; }
+.layers-pin .cad__labels, .layers-pin .cad__bom, .layers-pin .cad__title { opacity: 0; transition: opacity .6s ease .9s; }
+.layers-pin .layers.is-started .cad__labels, .layers-pin .layers.is-started .cad__bom, .layers-pin .layers.is-started .cad__title { opacity: 1; }
+
+/* Layer story timing (Nov 29): shorter runway per step (about a third less scrolling) and the surface shows as soon
+   as "Performance surface" arrives. The switch line sits a little below the middle (layers.js). */
+.layers-pin .step__body, .layers-pin .beat__text { min-height: 44svh; }
+.layers-pin .step--surface .step__body { min-height: 0; }
+@media (min-width: 900px) {
+  .layers-pin .step__body { min-height: 48svh; }
+  .layers-pin .beat__text { min-height: 40svh; }
+  .layers-pin .step--surface .step__body { min-height: 0; }
+  .layers-pin .layers__end { margin-top: var(--s-6); }
 }

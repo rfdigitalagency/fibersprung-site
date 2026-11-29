@@ -136,3 +136,112 @@
     });
   }
 })();
+
+/* Motion (Nov 29): scroll reveals and count-up numbers. Runs only when the visitor allows motion.
+   Elements on screen at load are left alone, so nothing flashes and LCP is untouched. */
+(function () {
+  if (!("IntersectionObserver" in window)) { return; }
+  if (!window.matchMedia("(prefers-reduced-motion: no-preference)").matches) { return; }
+  var main = document.getElementById("main");
+  if (!main) { return; }
+  var sel = [".section:not(.hero):not(.layers) .rule-head",
+             ".section:not(.hero):not(.layers) .lede",
+             ".section:not(.hero):not(.layers) figure:not(.bendart)",
+             ".ledger__row", ".range__list > li", ".fcard", ".tcard", ".compare table",
+             ".sheet__price", ".field__item"].join(",");
+  var els = [].slice.call(main.querySelectorAll(sel)).filter(function (el) {
+    return !el.closest(".hero, .layers, .who, .talk, [data-reveal-skip]");
+  });
+  var vh = window.innerHeight;
+  var groups = new Map();
+  els.forEach(function (el) {
+    var r = el.getBoundingClientRect();
+    if (r.top < vh && r.bottom > 0) { return; }
+    var list = groups.get(el.parentNode) || [];
+    list.push(el); groups.set(el.parentNode, list);
+    el.setAttribute("data-reveal", "");
+  });
+  groups.forEach(function (list) {
+    list.forEach(function (el, i) { el.style.setProperty("--d", Math.min(i * 0.08, 0.4) + "s"); });
+  });
+  document.documentElement.classList.add("motion");
+
+  function countUp(el) {
+    var m = /^(\D*)([\d,]+)(.*)$/.exec(el.textContent);
+    if (!m) { return; }
+    var end = parseInt(m[2].replace(/,/g, ""), 10), comma = m[2].indexOf(",") > -1, t0 = null;
+    if (!end) { return; }
+    el.setAttribute("aria-label", el.textContent);
+    function fmt(n) { var s = String(n); return comma ? s.replace(/\B(?=(\d{3})+(?!\d))/g, ",") : s; }
+    function step(now) {
+      if (t0 === null) { t0 = now; }
+      var p = Math.min(1, (now - t0) / 1400), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = m[1] + fmt(Math.round(end * e)) + m[3];
+      if (p < 1) { requestAnimationFrame(step); } else { el.removeAttribute("aria-label"); }
+    }
+    el.textContent = m[1] + fmt(0) + m[3];
+    requestAnimationFrame(step);
+  }
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) { return; }
+      var el = en.target;
+      el.classList.add("is-in");
+      el.querySelectorAll(".ledger__num").forEach(countUp);
+      io.unobserve(el);
+    });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+  main.querySelectorAll("[data-reveal]").forEach(function (el) { io.observe(el); });
+})();
+
+/* X-ray floor (Nov 29): a lens that follows the mouse, or a split line to drag on touch screens.
+   The lens eases toward the pointer; the range input drives it from the keyboard. */
+(function () {
+  var fig = document.querySelector(".xray");
+  if (!fig) { return; }
+  var stage = fig.querySelector(".xray__stage"), range = fig.querySelector(".xray__range");
+  var lens = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  var calm = !window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
+  var x = 62, y = 60, tx = 62, ty = 60, raf = 0;
+  fig.classList.add("is-live");
+  if (!lens) { fig.classList.add("is-split"); x = tx = 50; range.value = 50; }
+  function paint() { fig.style.setProperty("--x", x.toFixed(2) + "%"); fig.style.setProperty("--y", y.toFixed(2) + "%"); }
+  function tick() {
+    raf = 0;
+    var k = calm ? 1 : 0.18;
+    x += (tx - x) * k; y += (ty - y) * k;
+    paint();
+    if (Math.abs(tx - x) > 0.05 || Math.abs(ty - y) > 0.05) { raf = requestAnimationFrame(tick); }
+  }
+  function go(nx, ny) { tx = Math.max(0, Math.min(100, nx)); if (ny !== undefined) { ty = Math.max(0, Math.min(100, ny)); } if (!raf) { raf = requestAnimationFrame(tick); } }
+  function at(e) { var r = stage.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 100, (e.clientY - r.top) / r.height * 100]; }
+  paint();
+  if (lens) {
+    stage.addEventListener("pointermove", function (e) { var p = at(e); go(p[0], p[1]); });
+    stage.addEventListener("pointerleave", function () { go(62, 60); });
+  } else {
+    var dragging = false, sx = 0, sy = 0, decided = false;
+    stage.addEventListener("pointerdown", function (e) { dragging = true; decided = false; sx = e.clientX; sy = e.clientY; });
+    stage.addEventListener("pointermove", function (e) {
+      if (!dragging) { return; }
+      if (!decided) {
+        var dx = Math.abs(e.clientX - sx), dy = Math.abs(e.clientY - sy);
+        if (dx < 6 && dy < 6) { return; }
+        decided = true; if (dy > dx) { dragging = false; return; }
+      }
+      go(at(e)[0]); range.value = Math.round(tx);
+    });
+    ["pointerup", "pointercancel"].forEach(function (t) { stage.addEventListener(t, function () { dragging = false; }); });
+    stage.addEventListener("click", function (e) { go(at(e)[0]); range.value = Math.round(tx); });
+  }
+  range.addEventListener("input", function () { go(+range.value, lens ? 55 : undefined); });
+  if (!calm && "IntersectionObserver" in window) {
+    var seen = new IntersectionObserver(function (en) {
+      if (!en[0].isIntersecting) { return; }
+      seen.disconnect();
+      x = lens ? 22 : 15; paint(); go(lens ? 62 : 50, lens ? 60 : undefined);
+    }, { threshold: 0.5 });
+    seen.observe(stage);
+  }
+})();
