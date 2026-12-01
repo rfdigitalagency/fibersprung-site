@@ -1675,3 +1675,36 @@ figure:has(> figcaption.caption) img { display: block; }
 }
 /* The decorative grid mark's label is drawn here, so it is not page text. */
 .gridmark__label::before { content: "24 in."; }
+
+/* Bend test, animated drawing with hanging kettlebell (replaces the AI render) */
+.bendanim .bendanim__rig + .bendanim__rig { margin-top: var(--s-6); }
+.bendanim__head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-4); padding-top: var(--s-3); border-top: 1px solid var(--gray-1); }
+.bendanim__name { font: 500 var(--fs-step) / 1.1 var(--font-head); text-transform: uppercase; letter-spacing: .02em; }
+.bendanim__rig--fs .bendanim__name { color: var(--green); }
+.bendanim__rig--pine .bendanim__name { color: #D9B98A; }
+.bendanim__tally { display: flex; gap: .4em; align-items: baseline; font: 500 var(--fs-data-xl) / 1 var(--font-head); font-variant-numeric: tabular-nums; }
+.bendanim__tally .u { font: 400 var(--fs-data) / 1 var(--font-body); color: var(--gray-2); }
+.bendanim__tally .t { transition: opacity .35s ease; }
+.bendanim.is-armed .bendanim__tally .t { opacity: .15; }
+.bendanim.is-armed .bendanim__tally .t.on { opacity: 1; }
+.bendanim svg { display: block; width: 100%; height: auto; overflow: visible; }
+.bendanim .ba2-bench { fill: var(--gray-1); }
+.bendanim .ba2-ref { stroke: var(--gray-1); stroke-width: 2; stroke-dasharray: 8 8; }
+.bendanim .ba2-sup, .bendanim .ba2-base { fill: url(#ba2-steel); }
+.bendanim .ba2-beam { fill: none; stroke-width: 18; stroke-linejoin: round; }
+.bendanim .ba2-edge { fill: none; stroke-width: 3; stroke-linejoin: round; }
+.bendanim__rig--fs .ba2-beam { stroke: #2A2A2A; }
+.bendanim__rig--fs .ba2-edge { stroke: var(--green); }
+.bendanim .ba2-trace { fill: none; stroke-width: 2.5; }
+.bendanim__rig--fs .ba2-trace { stroke: var(--green); }
+.bendanim__rig--pine .ba2-trace { stroke: #D9B98A; opacity: .85; }
+.bendanim .ba2-rope { fill: none; stroke: #E9E4D8; stroke-width: 3; stroke-linecap: round; }
+.bendanim .ba2-wrap { fill: #E9E4D8; }
+.bendanim .ba2-kb-handle { fill: none; stroke: #5C5C5C; stroke-width: 11; stroke-linecap: round; }
+.bendanim .ba2-kb-body { fill: url(#ba2-iron); stroke: #6E6E6E; stroke-width: 1.5; }
+.bendanim .ba2-kb-shine { fill: #FFFFFF; opacity: .14; }
+.bendanim .ba2-wt-label { font: 600 20px / 1 var(--font-body); fill: #D8D8D8; }
+.bendanim__replay { margin-top: var(--s-5); padding: .6em 1.1em; font: 500 var(--fs-small) / 1 var(--font-body); color: var(--white); background: none; border: 1px solid var(--gray-1); border-radius: var(--radius); cursor: pointer; }
+.bendanim__replay:hover { border-color: var(--green); color: var(--green); }
+.bendanim__replay:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+@media (max-width: 599px) { .bendanim .ba2-wt-label { display: none; } }

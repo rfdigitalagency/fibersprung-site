@@ -310,3 +310,131 @@
     });
   });
 })();
+
+/* Bend test drawing, animated. FiberSprung Technology page.
+   A 50 lb kettlebell hangs on a rope from the center of each beam. Three
+   samples of each material are loaded in turn: the kettlebell is lowered
+   until the rope is taut, then the beam bends. FiberSprung bends 3 mm every
+   time; pine lands somewhere between 3 and 7 mm.
+   The markup ships in its final state, so no-JS and reduced-motion
+   visitors see every trace. With motion allowed it plays once in view. */
+(function () {
+  var fig = document.querySelector(".bendanim");
+  if (!fig || !("IntersectionObserver" in window)) { return; }
+  if (!window.matchMedia("(prefers-reduced-motion: no-preference)").matches) { return; }
+
+  var NS = "http://www.w3.org/2000/svg";
+  var S0 = 70, S1 = 930, X0 = 40, X1 = 960, CY = 100, HALF = 9, PX = 9;
+  var ROPE = 50, MID = 500;
+  var LIFT = 28;             /* how far the kettlebell is held up before loading */
+  var rigs = [].map.call(fig.querySelectorAll(".bendanim__rig"), function (el) {
+    return {
+      el: el,
+      beam: el.querySelector(".ba2-beam"),
+      edge: el.querySelector(".ba2-edge"),
+      rope: el.querySelector(".ba2-rope"),
+      wrap: el.querySelector(".ba2-wrap"),
+      wt: el.querySelector(".ba2-wt"),
+      traces: el.querySelector(".ba2-traces"),
+      ticks: el.querySelectorAll(".bendanim__tally .t"),
+      mm: JSON.parse(el.getAttribute("data-mm")),
+      uneven: JSON.parse(el.getAttribute("data-uneven")),
+      tones: JSON.parse(el.getAttribute("data-tones") || "null")
+    };
+  });
+
+  function shape(x, uneven) {
+    if (x <= S0 || x >= S1) { return 0; }
+    var t = (x - S0) / (S1 - S0);
+    return Math.sin(Math.PI * (uneven ? Math.pow(t, 1.357) : t));
+  }
+  function line(mm, uneven, off) {
+    var d = "", x;
+    for (x = X0; x <= X1; x += 10) {
+      d += (x === X0 ? "M" : "L") + x + " " + (CY + off + mm * PX * shape(x, uneven)).toFixed(1);
+    }
+    return d;
+  }
+  /* raise: how far the kettlebell is held above its hanging point (rope goes slack) */
+  function render(r, mm, uneven, raise) {
+    var c = CY + mm * PX * shape(MID, uneven);
+    var top = c + HALF, hook = top + ROPE - raise;
+    r.beam.setAttribute("d", line(mm, uneven, 0));
+    r.edge.setAttribute("d", line(mm, uneven, -HALF + 1.5));
+    r.wrap.setAttribute("y", (c - HALF - 2).toFixed(1));
+    r.rope.setAttribute("d", "M" + MID + " " + top.toFixed(1) + " Q" + (MID + raise * 0.9).toFixed(1) + " " +
+      ((top + hook) / 2).toFixed(1) + " " + MID + " " + hook.toFixed(1));
+    r.wt.setAttribute("transform", "translate(" + MID + " " + hook.toFixed(1) + ")");
+  }
+  function tone(r, i) {
+    if (!r.tones) { return; }
+    r.beam.style.stroke = r.tones[i][0];
+    r.edge.style.stroke = r.tones[i][1];
+  }
+  function ease(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+
+  var steps = [], i;
+  function tween(ms, fn) { steps.push({ ms: ms, fn: fn }); }
+  function once(fn) { steps.push({ ms: 0, fn: fn }); }
+  function wait(ms) { steps.push({ ms: ms, fn: function () {} }); }
+
+  for (i = 0; i < 3; i++) {
+    (function (i) {
+      once(function () { rigs.forEach(function (r) { tone(r, i); r.beam.style.opacity = r.edge.style.opacity = 1; }); });
+      tween(520, function (p) { rigs.forEach(function (r) { render(r, 0, r.uneven[i], LIFT * (1 - ease(p))); }); });
+      tween(650, function (p) {
+        rigs.forEach(function (r) { render(r, r.mm[i] * (1 - Math.pow(1 - p, 3)), r.uneven[i], 0); });
+      });
+      once(function () {
+        rigs.forEach(function (r) {
+          var t = document.createElementNS(NS, "path");
+          t.setAttribute("class", "ba2-trace");
+          t.setAttribute("d", line(r.mm[i], r.uneven[i], HALF));
+          r.traces.appendChild(t);
+          r.ticks[i].classList.add("on");
+        });
+      });
+      if (i === 2) { wait(1); return; }
+      wait(650);
+      tween(380, function (p) {
+        rigs.forEach(function (r) { render(r, r.mm[i] * (1 - ease(p)), r.uneven[i], 0); });
+      });
+      tween(360, function (p) { rigs.forEach(function (r) { render(r, 0, false, LIFT * ease(p)); }); });
+      tween(220, function (p) { rigs.forEach(function (r) { r.beam.style.opacity = r.edge.style.opacity = 1 - p; }); });
+    })(i);
+  }
+
+  var running = false;
+  function reset() {
+    rigs.forEach(function (r) {
+      r.traces.textContent = "";
+      [].forEach.call(r.ticks, function (t) { t.classList.remove("on"); });
+      tone(r, 0); render(r, 0, false, LIFT);
+      r.beam.style.opacity = r.edge.style.opacity = 1;
+    });
+  }
+  function play() {
+    if (running) { return; }
+    running = true; reset();
+    var k = 0, start = null;
+    function frame(now) {
+      if (k >= steps.length) { running = false; return; }
+      var s = steps[k];
+      if (start === null) { start = now; }
+      var p = s.ms ? Math.min(1, (now - start) / s.ms) : 1;
+      s.fn(p);
+      if (p >= 1) { k++; start = null; }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  fig.classList.add("is-armed");
+  reset();
+  var btn = fig.querySelector(".bendanim__replay");
+  if (btn) { btn.hidden = false; btn.addEventListener("click", play); }
+  var io = new IntersectionObserver(function (entries) {
+    if (entries[0].isIntersecting) { io.disconnect(); setTimeout(play, 300); }
+  }, { threshold: 0.45 });
+  io.observe(fig);
+})();
