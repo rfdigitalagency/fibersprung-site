@@ -1708,3 +1708,21 @@ figure:has(> figcaption.caption) img { display: block; }
 @media (max-width: 599px) { .bendanim .ba2-wt-label { display: none; } }
 .field__opt { font-weight: 400; color: var(--fg-2); }
 .duo__pitch { max-width: 44em; margin-bottom: var(--s-5); font-size: 1.25rem; line-height: 1.45; }
+/* Laura's review: step numbers sit on the first line of a wrapped title; ledger numbers left-aligned with labels centered beside them; jump buttons without arrows */
+.step__title { align-items: flex-start; }
+@media (min-width: 768px) {
+  .ledger__row { align-items: center; }
+  .ledger__num { min-width: 0; text-align: left; }
+}
+.jump--split a::after { content: none; }
+.jump--split a { padding-right: calc(var(--s-4) + 2px); }
+/* Ledger, wide layout: numbers right-aligned in a fixed column so the units and labels line up */
+@media (min-width: 768px) {
+  .ledger__row:not(.payoff__text .ledger__row) { align-items: center; }
+  .ledger:not(.payoff__text .ledger) dd { min-width: 0; display: grid; grid-template-columns: auto 3.25rem; column-gap: 0.5rem; align-items: baseline; }
+  .ledger:not(.payoff__text .ledger) .ledger__num { width: 2.35em; text-align: right; }
+}
+/* The plus of 30+ sits small above its unit, so the digits of every row line up */
+.ledger__num { font-variant-numeric: tabular-nums; }
+.ledger__unit { position: relative; }
+.ledger__plus { position: absolute; left: 0; bottom: 100%; font-size: 1.5em; font-weight: 600; line-height: 1; }
