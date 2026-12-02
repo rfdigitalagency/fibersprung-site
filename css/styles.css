@@ -1673,8 +1673,6 @@ figure:has(> figcaption.caption) img { display: block; }
   .pillar p { grid-column: 1 / -1; margin-top: var(--s-3); }
   .pillars { gap: var(--s-3); }
 }
-/* The decorative grid mark's label is drawn here, so it is not page text. */
-.gridmark__label::before { content: "24 in."; }
 
 /* Bend test, animated drawing with hanging kettlebell (replaces the AI render) */
 .bendanim .bendanim__rig + .bendanim__rig { margin-top: var(--s-6); }
@@ -1708,3 +1706,5 @@ figure:has(> figcaption.caption) img { display: block; }
 .bendanim__replay:hover { border-color: var(--green); color: var(--green); }
 .bendanim__replay:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
 @media (max-width: 599px) { .bendanim .ba2-wt-label { display: none; } }
+.field__opt { font-weight: 400; color: var(--fg-2); }
+.duo__pitch { max-width: 44em; margin-bottom: var(--s-5); font-size: 1.25rem; line-height: 1.45; }
